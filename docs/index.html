@@ -1,0 +1,1196 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vagas para Camilo de Oliveira Filho - 15/12/2026</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:15px/1.55 -apple-system,"Segoe UI",Roboto,sans-serif;background:#eef1f6;color:#172033;padding:28px 18px 60px}
+.wrap{max-width:1080px;margin:0 auto}
+header{background:linear-gradient(135deg,#143a6b,#1f6fb2);color:#fff;border-radius:16px;padding:26px 30px;margin-bottom:22px}
+header h1{font-size:25px;letter-spacing:-.3px;margin-bottom:4px}
+header .sub{opacity:.85;font-size:14px}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.stat{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);border-radius:11px;padding:11px 16px;min-width:116px}
+.stat b{display:block;font-size:24px;line-height:1.15}
+.stat span{font-size:11.5px;text-transform:uppercase;letter-spacing:.6px;opacity:.9}
+.filtros{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.filtros button{font:inherit;font-size:13.5px;cursor:pointer;border:1px solid #c3cddd;background:#fff;color:#2b3a52;padding:8px 15px;border-radius:999px;transition:.15s}
+.filtros button:hover{border-color:#1f6fb2;color:#143a6b}
+.filtros button.on{background:#143a6b;border-color:#143a6b;color:#fff}
+.vaga{background:#fff;border:1px solid #dde3ec;border-left:5px solid #94a3b8;border-radius:13px;padding:18px 20px;margin-bottom:13px;box-shadow:0 1px 2px rgba(16,32,64,.05)}
+.vaga.Alta{border-left-color:#17893f}
+.vaga.Media{border-left-color:#c98406}
+.vaga.Baixa{border-left-color:#94a3b8}
+.topo{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
+.vaga h3{font-size:17px;line-height:1.3;margin-bottom:5px}
+.vaga h3 a{color:#132a4d;text-decoration:none}
+.vaga h3 a:hover{text-decoration:underline}
+.meta{font-size:13.5px;color:#55637a;margin-bottom:10px}
+.meta .emp{font-weight:600;color:#2b3a52}
+.nota{flex:none;text-align:center;min-width:62px}
+.nota b{display:block;font-size:22px;line-height:1}
+.nota span{font-size:10.5px;text-transform:uppercase;letter-spacing:.5px;color:#64748b}
+.Alta .nota b{color:#17893f}.Media .nota b{color:#c98406}.Baixa .nota b{color:#64748b}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:11px}
+.tag{font-size:11.5px;padding:3px 9px;border-radius:999px;background:#eef2f8;color:#43536e;border:1px solid #dbe3ef}
+.tag.reg{background:#e7f1fb;color:#15508c;border-color:#c9e0f6}
+.tag.rem{background:#e6f5ec;color:#126634;border-color:#c3e8d2}
+.tag.pt{background:#f2ecfb;color:#5a2c96;border-color:#e0d2f5}
+.tag.nova{background:#fdf0d8;color:#8a5a06;border-color:#f6ddab}
+.linha{font-size:13.5px;margin:4px 0;padding-left:19px;position:relative}
+.linha:before{position:absolute;left:0;top:0}
+.ok:before{content:"\2713";color:#17893f;font-weight:700}
+.al:before{content:"\26A0";color:#c0392b}
+.al{color:#8c2f22}
+.acoes{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px;padding-top:13px;border-top:1px solid #eef1f6}
+.acoes a,.acoes button{font:inherit;font-size:13px;cursor:pointer;text-decoration:none;border-radius:8px;padding:7px 14px;border:1px solid #c3cddd;background:#fff;color:#2b3a52;transition:.15s}
+.acoes a.prim{background:#143a6b;border-color:#143a6b;color:#fff}
+.acoes a:hover,.acoes button:hover{border-color:#1f6fb2}
+.acoes a.prim:hover{background:#1f6fb2}
+details.kit{margin-top:12px}
+details.kit summary{cursor:pointer;font-size:13px;color:#15508c;font-weight:600}
+details.kit pre{white-space:pre-wrap;background:#f7f9fc;border:1px solid #e3e9f2;border-radius:9px;padding:13px;font:12.5px/1.5 ui-monospace,Consolas,monospace;margin-top:9px;max-height:340px;overflow:auto}
+table.resp{width:100%;border-collapse:collapse;margin-top:9px;font-size:13px}
+table.resp td{border:1px solid #e3e9f2;padding:7px 10px;vertical-align:top}
+table.resp td:first-child{width:210px;font-weight:600;background:#f7f9fc;color:#43536e}
+h2.sec{font-size:15px;text-transform:uppercase;letter-spacing:.7px;color:#55637a;margin:26px 0 12px;padding-bottom:7px;border-bottom:2px solid #dde3ec}
+.vazio{background:#fff;border:1px dashed #c3cddd;border-radius:13px;padding:34px;text-align:center;color:#55637a}
+footer{margin-top:34px;padding-top:18px;border-top:1px solid #dde3ec;font-size:12.5px;color:#64748b}
+footer table{border-collapse:collapse;margin-top:9px}
+footer td{padding:3px 13px 3px 0}
+.falha{color:#b03a2e}
+.aviso{background:#fff8e6;border:1px solid #f3dfae;border-left:4px solid #d79a1e;border-radius:10px;padding:14px 17px;margin-bottom:20px;font-size:13.5px;color:#6b4e0d}
+#toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%) translateY(90px);background:#143a6b;color:#fff;padding:11px 22px;border-radius:999px;font-size:13.5px;transition:.25s;pointer-events:none;opacity:0}
+#toast.on{transform:translateX(-50%) translateY(0);opacity:1}
+@media print{.filtros,.acoes,#toast{display:none}body{background:#fff}}
+</style></head><body><div class="wrap">
+<header>
+  <h1>Vagas de TI &mdash; Camilo de Oliveira Filho</h1>
+  <div class="sub">Busca automatica de 15/12/2026 as 14:19 &middot;
+    Suporte tecnico &middot; BH/Contagem/Betim, remoto e Portugal</div>
+  <div class="stats">
+    <div class="stat"><b>63</b><span>Vagas</span></div>
+    <div class="stat"><b>2</b><span>Novas hoje</span></div>
+    <div class="stat"><b>10</b><span>Aderencia alta</span></div>
+    <div class="stat"><b>19</b><span>Na sua regiao</span></div>
+    <div class="stat"><b>36</b><span>Remotas</span></div>
+    <div class="stat"><b>5</b><span>Portugal</span></div>
+  </div>
+</header>
+
+<div class="filtros">
+  <button class="on" onclick="filtrar('todas',this)">Todas (63)</button>
+  <button onclick="filtrar('novas',this)">Novas hoje (2)</button>
+  <button onclick="filtrar('alta',this)">Aderencia alta (10)</button>
+  <button onclick="filtrar('alvo',this)">BH/Contagem/Betim</button>
+  <button onclick="filtrar('remoto',this)">Remotas (36)</button>
+  <button onclick="filtrar('pt',this)">Portugal (5)</button>
+</div>
+<h2 class="sec">Regiao de BH, Contagem e Betim (19)</h2>
+<article class="vaga Alta" data-f="todas alta alvo">
+  <div class="topo">
+    <div>
+      <h3><a href="https://mamtech.gupy.io/job/eyJqb2JJZCI6MTMwMTYzNzUsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal" target="_blank" rel="noopener">Analista de Suporte Pleno - Telecom</a></h3>
+      <div class="meta"><span class="emp">Mamtech Tecnologia</span>
+        &middot; Belo Horizonte - regiao alvo</div>
+    </div>
+    <div class="nota"><b>85</b><span>Alta</span></div>
+  </div>
+  <div class="tags"><span class="tag reg">Regiao BH/Contagem/Betim</span><span class="tag">Presencial</span><span class="tag">Publicada ha 5d</span><span class="tag">Fonte: gupy</span></div>
+  <div class="linha ok">Cargo no titulo bate direto com o perfil de suporte tecnico</div><div class="linha ok">Competencias em comum: Pacote Office, Redes TCP/IP, Wi-Fi / roteadores, Hardware / manutenção, Chamados / ticket, Backup, Atendimento ao usuário</div><div class="linha ok">Fica na regiao de BH / Contagem / Betim</div><div class="linha ok">Nivel compativel (tecnico / junior / pleno)</div>
+  <div class="acoes">
+    <a class="prim" href="https://mamtech.gupy.io/job/eyJqb2JJZCI6MTMwMTYzNzUsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal" target="_blank" rel="noopener">Abrir e candidatar</a>
+    
+  </div>
+  
+</article>
+<article class="vaga Alta" data-f="todas alta alvo">
+  <div class="topo">
+    <div>
+      <h3><a href="https://selpe.gupy.io/job/eyJqb2JJZCI6MTI5MjgyMzksInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal" target="_blank" rel="noopener">Técnico(a) de Suporte de TI</a></h3>
+      <div class="meta"><span class="emp">SELPE GENTE &amp; GESTÃO</span>
+        &middot; Belo Horizonte - regiao alvo</div>
+    </div>
+    <div class="nota"><b>82</b><span>Alta</span></div>
+  </div>
+  <div class="tags"><span class="tag reg">Regiao BH/Contagem/Betim</span><span class="tag">Presencial</span><span class="tag">Publicada ha 22d</span><span class="tag">Fonte: gupy</span></div>
+  <div class="linha ok">Cargo no titulo bate direto com o perfil de suporte tecnico</div><div class="linha ok">Competencias em comum: Windows, Pacote Office, Redes TCP/IP, Wi-Fi / roteadores, Impressoras, Hardware / manutenção, Chamados / ticket, Active Directory</div><div class="linha ok">Fica na regiao de BH / Contagem / Betim</div><div class="linha ok">Nivel compativel (tecnico / junior / pleno)</div>
+  <div class="acoes">
+    <a class="prim" href="https://selpe.gupy.io/job/eyJqb2JJZCI6MTI5MjgyMzksInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal" target="_blank" rel="noopener">Abrir e candidatar</a>
+    
+  </div>
+  
+</article>
+<article class="vaga Alta" data-f="todas alta alvo">
+  <div class="topo">
+    <div>
+      <h3><a href="https://motorgroupbrasil.gupy.io/job/eyJqb2JJZCI6MTI5Mjk5NDAsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal" target="_blank" rel="noopener">Assistente de TI (Via Jap)</a></h3>
+      <div class="meta"><span class="emp">Motor Group Brasil</span>
+        &middot; Belo Horizonte - regiao alvo</div>
+    </div>
+    <div class="nota"><b>78</b><span>Alta</span></div>
+  </div>
+  <div class="tags"><span class="tag reg">Regiao BH/Contagem/Betim</span><span class="tag">Presencial</span><span class="tag">Publicada ha 21d</span><span class="tag">Fonte: gupy</span></div>
+  <div class="linha ok">Cargo no titulo bate direto com o perfil de suporte tecnico</div><div class="linha ok">Competencias em comum: Windows, Pacote Office, Redes TCP/IP, Wi-Fi / roteadores, Hardware / manutenção</div><div class="linha ok">Fica na regiao de BH / Contagem / Betim</div><div class="linha ok">Nivel compativel (tecnico / junior / pleno)</div><div class="linha al">Vaga sinalizada para PcD - confira se e exclusiva</div>
+  <div class="acoes">
+    <a class="prim" href="https://motorgroupbrasil.gupy.io/job/eyJqb2JJZCI6MTI5Mjk5NDAsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal" target="_blank" rel="noopener">Abrir e candidatar</a>
+    
+  </div>
+  
+</article>
+<article class="vaga Alta" data-f="todas alta alvo">
+  <div class="topo">
+    <div>
+      <h3><a href="https://redeverbita.gupy.io/job/eyJqb2JJZCI6MTI4ODE5OTgsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal" target="_blank" rel="noopener">Assistente de TI - UniArnaldo Funcionários (Belo Horizonte/MG)</a></h3>
+      <div class="meta"><span class="emp">Rede Verbita de Educação</span>
+        &middot; Belo Horizonte - regiao alvo</div>
+    </div>
+    <div class="nota"><b>76</b><span>Alta</span></div>
+  </div>
+  <div class="tags"><span class="tag reg">Regiao BH/Contagem/Betim</span><span class="tag">Presencial</span><span class="tag">Publicada ha 33d</span><span class="tag">Fonte: gupy</span></div>
+  <div class="linha ok">Cargo no titulo bate direto com o perfil de suporte tecnico</div><div class="linha ok">Competencias em comum: Windows, Redes TCP/IP, Wi-Fi / roteadores, Impressoras, Hardware / manutenção, Chamados / ticket, Backup</div><div class="linha ok">Fica na regiao de BH / Contagem / Betim</div><div class="linha ok">Nivel compativel (tecnico / junior / pleno)</div><div class="linha al">Anuncio antigo (33 dias) - pode ja estar encerrado</div>
+  <div class="acoes">
+    <a class="prim" href="https://redeverbita.gupy.io/job/eyJqb2JJZCI6MTI4ODE5OTgsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal" target="_blank" rel="noopener">Abrir e candidatar</a>
+    
+  </div>
+  
+</article>
+<article class="vaga Alta" data-f="todas alta alvo">
+  <div class="topo">
+    <div>
+      <h3><a href="https://globalhitss.gupy.io/job/eyJqb2JJZCI6MTI4OTI3NTMsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal" target="_blank" rel="noopener">22702-Analista Field Service</a></h3>
+      <div class="meta"><span class="emp">Hitss Brasil</span>
+        &middot; Contagem - regiao alvo</div>
+    </div>
+    <div class="nota"><b>74</b><span>Alta</span></div>
+  </div>
+  <div class="tags"><span class="tag reg">Regiao BH/Contagem/Betim</span><span class="tag">Presencial</span><span class="tag">Publicada ha 18d</span><span class="tag">Fonte: gupy</span></div>
+  <div class="linha ok">Cargo no titulo bate direto com o perfil de suporte tecnico</div><div class="linha ok">Competencias em comum: Windows, Pacote Office, Redes TCP/IP, Wi-Fi / roteadores, Impressoras, Hardware / manutenção, Chamados / ticket, Active Directory</div><div class="linha ok">Fica na regiao de BH / Contagem / Betim</div><div class="linha al">Vaga sinalizada para PcD - confira se e exclusiva</div>
+  <div class="acoes">
+    <a class="prim" href="https://globalhitss.gupy.io/job/eyJqb2JJZCI6MTI4OTI3NTMsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal" target="_blank" rel="noopener">Abrir e candidatar</a>
+    
+  </div>
+  
+</article>
+<article class="vaga Alta" data-f="todas alta alvo">
+  <div class="topo">
+    <div>
+      <h3><a href="https://wyntech.gupy.io/job/eyJqb2JJZCI6MTMwMTU5MjksInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal" target="_blank" rel="noopener">TECNICO DE CAMPO - EXTERNO (MINAS GERAIS)</a></h3>
+      <div class="meta"><span class="emp">Wyntech</span>
+        &middot; Belo Horizonte - regiao alvo</div>
+    </div>
+    <div class="nota"><b>73</b><span>Alta</span></div>
+  </div>
+  <div class="tags"><span class="tag reg">Regiao BH/Contagem/Betim</span><span class="tag">Presencial</span><span class="tag">Publicada ha 4d</span><span class="tag">Fonte: gupy</span></div>
+  <div class="linha ok">Cargo no titulo bate direto com o perfil de suporte tecnico</div><div class="linha ok">Competencias em comum: Redes TCP/IP, Hardware / manutenção, Chamados / ticket</div><div class="linha ok">Fica na regiao de BH / Contagem / Betim</div><div class="linha ok">Nivel compativel (tecnico / junior / pleno)</div>
+  <div class="acoes">
+    <a class="prim" href="https://wyntech.gupy.io/job/eyJqb2JJZCI6MTMwMTU5MjksInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal" target="_blank" rel="noopener">Abrir e candidatar</a>
+    
+  </div>
+  
+</article>
+<article class="vaga Alta" data-f="todas alta alvo">
+  <div class="topo">
+    <div>
+      <h3><a href="https://fcamara.gupy.io/job/eyJqb2JJZCI6MTI5MzcyOTYsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal" target="_blank" rel="noopener">Analista de Suporte - Customer Success Junior</a></h3>
+      <div class="meta"><span class="emp">VENHA SER #SANGUELARANJA 🧡🚀</span>
+        &middot; Belo Horizonte - regiao alvo</div>
+    </div>
+    <div class="nota"><b>70</b><span>Alta</span></div>
+  </div>
+  <div class="tags"><span class="tag reg">Regiao BH/Contagem/Betim</span><span class="tag">Hibrido</span><span class="tag">Publicada ha 21d</span><span class="tag">Fonte: gupy</span></div>
+  <div class="linha ok">Cargo no titulo bate direto com o perfil de suporte tecnico</div><div class="linha ok">Competencias em comum: Hardware / manutenção, Chamados / ticket, ITIL</div><div class="linha ok">Fica na regiao de BH / Contagem / Betim</div><div class="linha ok">Modelo hibrido</div><div class="linha ok">Nivel compativel (tecnico / junior / pleno)</div>
+  <div class="acoes">
+    <a class="prim" href="https://fcamara.gupy.io/job/eyJqb2JJZCI6MTI5MzcyOTYsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal" target="_blank" rel="noopener">Abrir e candidatar</a>
+    
+  </div>
+  
+</article>
+<article class="vaga Alta" data-f="todas alta alvo">
+  <div class="topo">
+    <div>
+      <h3><a href="https://bhs.gupy.io/job/eyJqb2JJZCI6MTI4OTUwMzUsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal" target="_blank" rel="noopener">Help Desk (Presencial/BH)</a></h3>
+      <div class="meta"><span class="emp">Somos BHS 💚</span>
+        &middot; Belo Horizonte - regiao alvo</div>
+    </div>
+    <div class="nota"><b>70</b><span>Alta</span></div>
+  </div>
+  <div class="tags"><span class="tag reg">Regiao BH/Contagem/Betim</span><span class="tag">Presencial</span><span class="tag">Publicada ha 29d</span><span class="tag">Fonte: gupy</span></div>
+  <div class="linha ok">Cargo no titulo bate direto com o perfil de suporte tecnico</div><div class="linha ok">Competencias em comum: Redes TCP/IP, Hardware / manutenção, Chamados / ticket, Backup, Atendimento ao usuário</div><div class="linha ok">Fica na regiao de BH / Contagem / Betim</div>
+  <div class="acoes">
+    <a class="prim" href="https://bhs.gupy.io/job/eyJqb2JJZCI6MTI4OTUwMzUsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal" target="_blank" rel="noopener">Abrir e candidatar</a>
+    
+  </div>
+  
+</article>
+<article class="vaga Media" data-f="todas media alvo">
+  <div class="topo">
+    <div>
+      <h3><a href="https://valenetcarreiras.gupy.io/job/eyJqb2JJZCI6MTI5NzQ1NDUsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal" target="_blank" rel="noopener">[Field Service] Auxiliar Técnico Trainee</a></h3>
+      <div class="meta"><span class="emp">Valenet Carreiras</span>
+        &middot; Belo Horizonte - regiao alvo</div>
+    </div>
+    <div class="nota"><b>69</b><span>Media</span></div>
+  </div>
+  <div class="tags"><span class="tag reg">Regiao BH/Contagem/Betim</span><span class="tag">Presencial</span><span class="tag">Publicada ha 13d</span><span class="tag">Fonte: gupy</span></div>
+  <div class="linha ok">Cargo no titulo bate direto com o perfil de suporte tecnico</div><div class="linha ok">Competencias em comum: Hardware / manutenção, Atendimento ao usuário</div><div class="linha ok">Fica na regiao de BH / Contagem / Betim</div><div class="linha ok">Nivel compativel (tecnico / junior / pleno)</div><div class="linha ok">Pede CNH - voce tem categoria B</div><div class="linha al">Vaga sinalizada para PcD - confira se e exclusiva</div>
+  <div class="acoes">
+    <a class="prim" href="https://valenetcarreiras.gupy.io/job/eyJqb2JJZCI6MTI5NzQ1NDUsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal" target="_blank" rel="noopener">Abrir e candidatar</a>
+    
+  </div>
+  
+</article>
+<article class="vaga Media" data-f="todas media alvo">
+  <div class="topo">
+    <div>
+      <h3><a href="https://bhs.gupy.io/job/eyJqb2JJZCI6MTI5NzkwNDAsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal" target="_blank" rel="noopener">Analista de Suporte Pleno (Presencial/BH)</a></h3>
+      <div class="meta"><span class="emp">Somos BHS 💚</span>
+        &middot; Belo Horizonte - regiao alvo</div>
+    </div>
+    <div class="nota"><b>68</b><span>Media</span></div>
+  </div>
+  <div class="tags"><span class="tag reg">Regiao BH/Contagem/Betim</span><span class="tag">Presencial</span><span class="tag">Publicada ha 12d</span><span class="tag">Fonte: gupy</span></div>
+  <div class="linha ok">Cargo no titulo bate direto com o perfil de suporte tecnico</div><div class="linha ok">Competencias em comum: Redes TCP/IP, Hardware / manutenção, Backup, VPN / acesso remoto</div><div class="linha ok">Fica na regiao de BH / Contagem / Betim</div><div class="linha ok">Nivel compativel (tecnico / junior / pleno)</div><div class="linha al">Pede ensino superior completo (voce tem tecnico)</div>
+  <div class="acoes">
+    <a class="prim" href="https://bhs.gupy.io/job/eyJqb2JJZCI6MTI5NzkwNDAsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal" target="_blank" rel="noopener">Abrir e candidatar</a>
+    
+  </div>
+  
+</article>
+<article class="vaga Media" data-f="todas media alvo">
+  <div class="topo">
+    <div>
+      <h3><a href="https://msaconsultoria.gupy.io/job/eyJqb2JJZCI6MTMwMDQ1MjEsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal" target="_blank" rel="noopener">Operador(a) de Logística e Suporte Técnico</a></h3>
+      <div class="meta"><span class="emp">MSA Consultoria em RH</span>
+        &middot; Belo Horizonte - regiao alvo</div>
+    </div>
+    <div class="nota"><b>65</b><span>Media</span></div>
+  </div>
+  <div class="tags"><span class="tag reg">Regiao BH/Contagem/Betim</span><span class="tag">Presencial</span><span class="tag">Publicada ha 7d</span><span class="tag">Fonte: gupy</span></div>
+  <div class="linha ok">Cargo no titulo bate direto com o perfil de suporte tecnico</div><div class="linha ok">Competencias em comum: Pacote Office</div><div class="linha ok">Fica na regiao de BH / Contagem / Betim</div><div class="linha ok">Nivel compativel (tecnico / junior / pleno)</div>
+  <div class="acoes">
+    <a class="prim" href="https://msaconsultoria.gupy.io/job/eyJqb2JJZCI6MTMwMDQ1MjEsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal" target="_blank" rel="noopener">Abrir e candidatar</a>
+    
+  </div>
+  
+</article>
+<article class="vaga Media" data-f="todas media alvo">
+  <div class="topo">
+    <div>
+      <h3><a href="https://pic.gupy.io/job/eyJqb2JJZCI6MTI4NDgwMzEsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal" target="_blank" rel="noopener">Técnico de Informática I </a></h3>
+      <div class="meta"><span class="emp">Pampulha Iate Clube</span>
+        &middot; Belo Horizonte - regiao alvo</div>
+    </div>
+    <div class="nota"><b>64</b><span>Media</span></div>
+  </div>
+  <div class="tags"><span class="tag reg">Regiao BH/Contagem/Betim</span><span class="tag">Presencial</span><span class="tag">Publicada ha 39d</span><span class="tag">Fonte: gupy</span></div>
+  <div class="linha ok">Cargo no titulo bate direto com o perfil de suporte tecnico</div><div class="linha ok">Competencias em comum: Redes TCP/IP, Hardware / manutenção, Antivírus</div><div class="linha ok">Fica na regiao de BH / Contagem / Betim</div><div class="linha ok">Nivel compativel (tecnico / junior / pleno)</div><div class="linha al">Anuncio antigo (39 dias) - pode ja estar encerrado</div>
+  <div class="acoes">
+    <a class="prim" href="https://pic.gupy.io/job/eyJqb2JJZCI6MTI4NDgwMzEsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal" target="_blank" rel="noopener">Abrir e candidatar</a>
+    
+  </div>
+  
+</article>
+<article class="vaga Media" data-f="todas media alvo">
+  <div class="topo">
+    <div>
+      <h3><a href="https://grupoorizonti.gupy.io/job/eyJqb2JJZCI6MTI5NDM4MjksInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal" target="_blank" rel="noopener">ESTAGIARIO - CENTRO DE SUSTENTACAO E SUPORTE TECNICO DE SISTEMAS</a></h3>
+      <div class="meta"><span class="emp">Grupo Orizonti</span>
+        &middot; Belo Horizonte - regiao alvo</div>
+    </div>
+    <div class="nota"><b>62</b><span>Media</span></div>
+  </div>
+  <div class="tags"><span class="tag reg">Regiao BH/Contagem/Betim</span><span class="tag">Presencial</span><span class="tag">Publicada ha 19d</span><span class="tag">Fonte: gupy</span></div>
+  <div class="linha ok">Cargo no titulo bate direto com o perfil de suporte tecnico</div><div class="linha ok">Competencias em comum: Chamados / ticket</div><div class="linha ok">Fica na regiao de BH / Contagem / Betim</div><div class="linha ok">Nivel compativel (tecnico / junior / pleno)</div>
+  <div class="acoes">
+    <a class="prim" href="https://grupoorizonti.gupy.io/job/eyJqb2JJZCI6MTI5NDM4MjksInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal" target="_blank" rel="noopener">Abrir e candidatar</a>
+    
+  </div>
+  
+</article>
+<article class="vaga Media" data-f="todas media alvo">
+  <div class="topo">
+    <div>
+      <h3><a href="https://valenetcarreiras.gupy.io/job/eyJqb2JJZCI6MTI3NDE3MDAsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal" target="_blank" rel="noopener">[Field Service] Instalador Reparador de Serviços de Telecom</a></h3>
+      <div class="meta"><span class="emp">Valenet Carreiras</span>
+        &middot; Belo Horizonte - regiao alvo</div>
+    </div>
+    <div class="nota"><b>56</b><span>Media</span></div>
+  </div>
+  <div class="tags"><span class="tag reg">Regiao BH/Contagem/Betim</span><span class="tag">Presencial</span><span class="tag">Publicada ha 4d</span><span class="tag">Fonte: gupy</span></div>
+  <div class="linha ok">Cargo no titulo bate direto com o perfil de suporte tecnico</div><div class="linha ok">Fica na regiao de BH / Contagem / Betim</div><div class="linha ok">Pede CNH - voce tem categoria B</div><div class="linha al">Vaga sinalizada para PcD - confira se e exclusiva</div>
+  <div class="acoes">
+    <a class="prim" href="https://valenetcarreiras.gupy.io/job/eyJqb2JJZCI6MTI3NDE3MDAsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal" target="_blank" rel="noopener">Abrir e candidatar</a>
+    
+  </div>
+  
+</article>
+<article class="vaga Media" data-f="todas media alvo">
+  <div class="topo">
+    <div>
+      <h3><a href="https://stefanini.gupy.io/job/eyJqb2JJZCI6MTI5OTY3NDgsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal" target="_blank" rel="noopener">Analista Suporte Junior </a></h3>
+      <div class="meta"><span class="emp">Stefanini Group</span>
+        &middot; Belo Horizonte - regiao alvo</div>
+    </div>
+    <div class="nota"><b>53</b><span>Media</span></div>
+  </div>
+  <div class="tags"><span class="tag reg">Regiao BH/Contagem/Betim</span><span class="tag">Presencial</span><span class="tag">Publicada ha 8d</span><span class="tag">Fonte: gupy</span></div>
+  <div class="linha ok">A descricao cita atividades de suporte tecnico</div><div class="linha ok">Competencias em comum: Redes TCP/IP, Hardware / manutenção, Chamados / ticket, Atendimento ao usuário</div><div class="linha ok">Fica na regiao de BH / Contagem / Betim</div><div class="linha ok">Nivel compativel (tecnico / junior / pleno)</div><div class="linha al">O titulo nao e de suporte - confira se a vaga e mesmo da area</div>
+  <div class="acoes">
+    <a class="prim" href="https://stefanini.gupy.io/job/eyJqb2JJZCI6MTI5OTY3NDgsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal" target="_blank" rel="noopener">Abrir e candidatar</a>
+    
+  </div>
+  
+</article>
+<article class="vaga Media" data-f="todas media alvo">
+  <div class="topo">
+    <div>
+      <h3><a href="https://skillconsultoria.gupy.io/job/eyJqb2JJZCI6MTI5ODI4MzgsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal" target="_blank" rel="noopener">Analista de Suporte – Belo Horizonte/MG</a></h3>
+      <div class="meta"><span class="emp">Skill Consultoria Empresarial</span>
+        &middot; Belo Horizonte - regiao alvo</div>
+    </div>
+    <div class="nota"><b>50</b><span>Media</span></div>
+  </div>
+  <div class="tags"><span class="tag reg">Regiao BH/Contagem/Betim</span><span class="tag">Hibrido</span><span class="tag">Publicada ha 12d</span><span class="tag">Fonte: gupy</span></div>
+  <div class="linha ok">Cargo no titulo bate direto com o perfil de suporte tecnico</div><div class="linha ok">Fica na regiao de BH / Contagem / Betim</div><div class="linha ok">Modelo hibrido</div>
+  <div class="acoes">
+    <a class="prim" href="https://skillconsultoria.gupy.io/job/eyJqb2JJZCI6MTI5ODI4MzgsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal" target="_blank" rel="noopener">Abrir e candidatar</a>
+    
+  </div>
+  
+</article>
+<article class="vaga Media" data-f="todas media alvo">
+  <div class="topo">
+    <div>
+      <h3><a href="https://wyntech.gupy.io/job/eyJqb2JJZCI6MTI5MTU0MzcsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal" target="_blank" rel="noopener">TÉCNICO DE MANUTENÇÃO (TI) P/C9- TJMG - BH ou Governador Valadares</a></h3>
+      <div class="meta"><span class="emp">Wyntech</span>
+        &middot; Belo Horizonte - regiao alvo</div>
+    </div>
+    <div class="nota"><b>45</b><span>Media</span></div>
+  </div>
+  <div class="tags"><span class="tag reg">Regiao BH/Contagem/Betim</span><span class="tag">Presencial</span><span class="tag">Publicada ha 21d</span><span class="tag">Fonte: gupy</span></div>
+  <div class="linha ok">A descricao cita atividades de suporte tecnico</div><div class="linha ok">Competencias em comum: Hardware / manutenção, Backup</div><div class="linha ok">Fica na regiao de BH / Contagem / Betim</div><div class="linha ok">Nivel compativel (tecnico / junior / pleno)</div><div class="linha ok">Pede CNH - voce tem categoria B</div><div class="linha al">O titulo nao e de suporte - confira se a vaga e mesmo da area</div>
+  <div class="acoes">
+    <a class="prim" href="https://wyntech.gupy.io/job/eyJqb2JJZCI6MTI5MTU0MzcsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal" target="_blank" rel="noopener">Abrir e candidatar</a>
+    
+  </div>
+  
+</article>
+<article class="vaga Media" data-f="todas media alvo">
+  <div class="topo">
+    <div>
+      <h3><a href="https://wyntech.gupy.io/job/eyJqb2JJZCI6MTI5NzMwMDksInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal" target="_blank" rel="noopener">TÉCNICO DE MANUTENÇÃO (TI) P/C9- TJMG - Governador Valadares</a></h3>
+      <div class="meta"><span class="emp">Wyntech</span>
+        &middot; Belo Horizonte - regiao alvo</div>
+    </div>
+    <div class="nota"><b>45</b><span>Media</span></div>
+  </div>
+  <div class="tags"><span class="tag reg">Regiao BH/Contagem/Betim</span><span class="tag">Presencial</span><span class="tag">Publicada ha 11d</span><span class="tag">Fonte: gupy</span></div>
+  <div class="linha ok">A descricao cita atividades de suporte tecnico</div><div class="linha ok">Competencias em comum: Hardware / manutenção, Backup</div><div class="linha ok">Fica na regiao de BH / Contagem / Betim</div><div class="linha ok">Nivel compativel (tecnico / junior / pleno)</div><div class="linha ok">Pede CNH - voce tem categoria B</div><div class="linha al">O titulo nao e de suporte - confira se a vaga e mesmo da area</div>
+  <div class="acoes">
+    <a class="prim" href="https://wyntech.gupy.io/job/eyJqb2JJZCI6MTI5NzMwMDksInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal" target="_blank" rel="noopener">Abrir e candidatar</a>
+    
+  </div>
+  
+</article>
+<article class="vaga Baixa" data-f="todas baixa alvo">
+  <div class="topo">
+    <div>
+      <h3><a href="https://stefanini.gupy.io/job/eyJqb2JJZCI6MTI5NTYwMjEsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal" target="_blank" rel="noopener">ANALISTA DE SUPORTE SR </a></h3>
+      <div class="meta"><span class="emp">Stefanini Group</span>
+        &middot; Belo Horizonte - regiao alvo</div>
+    </div>
+    <div class="nota"><b>42</b><span>Baixa</span></div>
+  </div>
+  <div class="tags"><span class="tag reg">Regiao BH/Contagem/Betim</span><span class="tag">Presencial</span><span class="tag">Publicada ha 18d</span><span class="tag">Fonte: gupy</span></div>
+  <div class="linha ok">Cargo no titulo bate direto com o perfil de suporte tecnico</div><div class="linha ok">Competencias em comum: Windows, Pacote Office, Redes TCP/IP, Hardware / manutenção, Chamados / ticket</div><div class="linha ok">Fica na regiao de BH / Contagem / Betim</div><div class="linha al">Senioridade alta: pode pedir mais que o seu perfil formal</div><div class="linha al">Pede ensino superior completo (voce tem tecnico)</div>
+  <div class="acoes">
+    <a class="prim" href="https://stefanini.gupy.io/job/eyJqb2JJZCI6MTI5NTYwMjEsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal" target="_blank" rel="noopener">Abrir e candidatar</a>
+    
+  </div>
+  
+</article><h2 class="sec">Vagas remotas (36)</h2>
+<article class="vaga Alta" data-f="todas alta remoto">
+  <div class="topo">
+    <div>
+      <h3><a href="https://weworkremotely.com/remote-jobs/netrix-global-service-desk-analyst-i?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=remote-customer-support-jobs" target="_blank" rel="noopener">Service Desk Analyst, I</a></h3>
+      <div class="meta"><span class="emp">Netrix Global</span>
+        &middot; Remoto (Remoto)</div>
+    </div>
+    <div class="nota"><b>78</b><span>Alta</span></div>
+  </div>
+  <div class="tags"><span class="tag rem">Remoto</span><span class="tag">Remoto</span><span class="tag">Publicada ha 12d</span><span class="tag">Fonte: weworkremotely</span></div>
+  <div class="linha ok">Cargo no titulo bate direto com o perfil de suporte tecnico</div><div class="linha ok">Competencias em comum: Pacote Office, Hardware / manutenção, Chamados / ticket, VPN / acesso remoto, ITIL</div><div class="linha ok">Vaga remota (sua preferencia)</div><div class="linha ok">Nivel compativel (tecnico / junior / pleno)</div>
+  <div class="acoes">
+    <a class="prim" href="https://weworkremotely.com/remote-jobs/netrix-global-service-desk-analyst-i?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=remote-customer-support-jobs" target="_blank" rel="noopener">Abrir e candidatar</a>
+    
+  </div>
+  
+</article>
+<article class="vaga Alta" data-f="todas alta remoto">
+  <div class="topo">
+    <div>
+      <h3><a href="https://stefanini.gupy.io/job/eyJqb2JJZCI6MTI5ODAyNzMsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal" target="_blank" rel="noopener">Analista de Service Desk</a></h3>
+      <div class="meta"><span class="emp">Stefanini Group</span>
+        &middot; Remoto - Brasil</div>
+    </div>
+    <div class="nota"><b>74</b><span>Alta</span></div>
+  </div>
+  <div class="tags"><span class="tag rem">Remoto</span><span class="tag">Remoto</span><span class="tag">Publicada ha 12d</span><span class="tag">Fonte: gupy</span></div>
+  <div class="linha ok">Cargo no titulo bate direto com o perfil de suporte tecnico</div><div class="linha ok">Competencias em comum: Pacote Office, Redes TCP/IP, Hardware / manutenção, Chamados / ticket, Active Directory, VPN / acesso remoto</div><div class="linha ok">Vaga remota (sua preferencia)</div>
+  <div class="acoes">
+    <a class="prim" href="https://stefanini.gupy.io/job/eyJqb2JJZCI6MTI5ODAyNzMsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal" target="_blank" rel="noopener">Abrir e candidatar</a>
+    
+  </div>
+  
+</article>
+<article class="vaga Media" data-f="todas media remoto">
+  <div class="topo">
+    <div>
+      <h3><a href="https://nola.gupy.io/job/eyJqb2JJZCI6MTMwMTYyODAsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal" target="_blank" rel="noopener">Analista de Suporte Jr</a></h3>
+      <div class="meta"><span class="emp">nola</span>
+        &middot; Remoto - Brasil</div>
+    </div>
+    <div class="nota"><b>69</b><span>Media</span></div>
+  </div>
+  <div class="tags"><span class="tag rem">Remoto</span><span class="tag">Remoto</span><span class="tag">Publicada ha 5d</span><span class="tag">Fonte: gupy</span></div>
+  <div class="linha ok">Cargo no titulo bate direto com o perfil de suporte tecnico</div><div class="linha ok">Competencias em comum: Chamados / ticket, Atendimento ao usuário</div><div class="linha ok">Vaga remota (sua preferencia)</div><div class="linha ok">Nivel compativel (tecnico / junior / pleno)</div>
+  <div class="acoes">
+    <a class="prim" href="https://nola.gupy.io/job/eyJqb2JJZCI6MTMwMTYyODAsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal" target="_blank" rel="noopener">Abrir e candidatar</a>
+    
+  </div>
+  
+</article>
+<article class="vaga Media" data-f="todas media remoto">
+  <div class="topo">
+    <div>
+      <h3><a href="https://weworkremotely.com/remote-jobs/chenega-advanced-solutions-and-intelligence-services-llc-help-desk-technician-tier-3?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=remote-customer-support-jobs" target="_blank" rel="noopener">Help Desk Technician (Tier 3)</a></h3>
+      <div class="meta"><span class="emp">Chenega Advanced Solutions and Intelligence Services, LLC</span>
+        &middot; Remoto (Remoto)</div>
+    </div>
+    <div class="nota"><b>68</b><span>Media</span></div>
+  </div>
+  <div class="tags"><span class="tag rem">Remoto</span><span class="tag">Remoto</span><span class="tag">Publicada ha 3d</span><span class="tag">Fonte: weworkremotely</span></div>
+  <div class="linha ok">Cargo no titulo bate direto com o perfil de suporte tecnico</div><div class="linha ok">Competencias em comum: Pacote Office, Chamados / ticket, ITIL</div><div class="linha ok">Vaga remota (sua preferencia)</div><div class="linha ok">Publicada ha 3 dia(s)</div>
+  <div class="acoes">
+    <a class="prim" href="https://weworkremotely.com/remote-jobs/chenega-advanced-solutions-and-intelligence-services-llc-help-desk-technician-tier-3?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=remote-customer-support-jobs" target="_blank" rel="noopener">Abrir e candidatar</a>
+    
+  </div>
+  
+</article>
+<article class="vaga Media" data-f="todas media remoto">
+  <div class="topo">
+    <div>
+      <h3><a href="https://jobicy.com/jobs/168862-technical-support-engineer-apac-2" target="_blank" rel="noopener">Technical Support Engineer - APAC</a></h3>
+      <div class="meta"><span class="emp">Ashby</span>
+        &middot; Remoto (Australia,  Japan,  New Zealand,  Singapore,  South Korea)</div>
+    </div>
+    <div class="nota"><b>68</b><span>Media</span></div>
+  </div>
+  <div class="tags"><span class="tag rem">Remoto</span><span class="tag">Remoto</span><span class="tag">Publicada ha 1d</span><span class="tag">Fonte: jobicy</span></div>
+  <div class="linha ok">Cargo no titulo bate direto com o perfil de suporte tecnico</div><div class="linha ok">Competencias em comum: Hardware / manutenção, Chamados / ticket, Antivírus</div><div class="linha ok">Vaga remota (sua preferencia)</div><div class="linha ok">Publicada ha 1 dia(s)</div>
+  <div class="acoes">
+    <a class="prim" href="https://jobicy.com/jobs/168862-technical-support-engineer-apac-2" target="_blank" rel="noopener">Abrir e candidatar</a>
+    
+  </div>
+  
+</article>
+<article class="vaga Media" data-f="todas media remoto">
+  <div class="topo">
+    <div>
+      <h3><a href="https://vagasstefanini.gupy.io/job/eyJqb2JJZCI6MTI5NDAxMjQsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal" target="_blank" rel="noopener">ANALISTA SUPORTE BILINGUE JR N1</a></h3>
+      <div class="meta"><span class="emp">ADMINISTRADOR DE REDES</span>
+        &middot; Remoto - Brasil</div>
+    </div>
+    <div class="nota"><b>65</b><span>Media</span></div>
+  </div>
+  <div class="tags"><span class="tag rem">Remoto</span><span class="tag">Remoto</span><span class="tag">Publicada ha 19d</span><span class="tag">Fonte: gupy</span></div>
+  <div class="linha ok">Cargo no titulo bate direto com o perfil de suporte tecnico</div><div class="linha ok">Competencias em comum: Hardware / manutenção, Chamados / ticket, VPN / acesso remoto, Atendimento ao usuário</div><div class="linha ok">Vaga remota (sua preferencia)</div><div class="linha ok">Nivel compativel (tecnico / junior / pleno)</div><div class="linha al">Pede ingles fluente/avancado</div>
+  <div class="acoes">
+    <a class="prim" href="https://vagasstefanini.gupy.io/job/eyJqb2JJZCI6MTI5NDAxMjQsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal" target="_blank" rel="noopener">Abrir e candidatar</a>
+    
+  </div>
+  
+</article>
+<article class="vaga Media" data-f="todas media remoto">
+  <div class="topo">
+    <div>
+      <h3><a href="https://hunting.gupy.io/job/eyJqb2JJZCI6MTMwMTA0MTIsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal" target="_blank" rel="noopener">Analista de Suporte NOC - 12x36</a></h3>
+      <div class="meta"><span class="emp">Vagas Estratégicas</span>
+        &middot; Remoto - Brasil</div>
+    </div>
+    <div class="nota"><b>65</b><span>Media</span></div>
+  </div>
+  <div class="tags"><span class="tag rem">Remoto</span><span class="tag">Remoto</span><span class="tag">Publicada ha 5d</span><span class="tag">Fonte: gupy</span></div>
+  <div class="linha ok">Cargo no titulo bate direto com o perfil de suporte tecnico</div><div class="linha ok">Competencias em comum: Pacote Office, Redes TCP/IP, Chamados / ticket</div><div class="linha ok">Vaga remota (sua preferencia)</div>
+  <div class="acoes">
+    <a class="prim" href="https://hunting.gupy.io/job/eyJqb2JJZCI6MTMwMTA0MTIsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal" target="_blank" rel="noopener">Abrir e candidatar</a>
+    
+  </div>
+  
+</article>
+<article class="vaga Media" data-f="todas media remoto">
+  <div class="topo">
+    <div>
+      <h3><a href="https://jobicy.com/jobs/168516-technical-support-engineer-12" target="_blank" rel="noopener">Technical Support Engineer</a></h3>
+      <div class="meta"><span class="emp">NETGEAR</span>
+        &middot; Remoto (Canada)</div>
+    </div>
+    <div class="nota"><b>65</b><span>Media</span></div>
+  </div>
+  <div class="tags"><span class="tag rem">Remoto</span><span class="tag">Remoto</span><span class="tag">Publicada ha 4d</span><span class="tag">Fonte: jobicy</span></div>
+  <div class="linha ok">Cargo no titulo bate direto com o perfil de suporte tecnico</div><div class="linha ok">Competencias em comum: Wi-Fi / roteadores, Hardware / manutenção, Chamados / ticket</div><div class="linha ok">Vaga remota (sua preferencia)</div>
+  <div class="acoes">
+    <a class="prim" href="https://jobicy.com/jobs/168516-technical-support-engineer-12" target="_blank" rel="noopener">Abrir e candidatar</a>
+    
+  </div>
+  
+</article>
+<article class="vaga Media" data-f="todas media remoto">
+  <div class="topo">
+    <div>
+      <h3><a href="https://jdrel.gupy.io/job/eyJqb2JJZCI6MTI5MzY1MDcsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal" target="_blank" rel="noopener">Técnico de Suporte Sistema Domínio</a></h3>
+      <div class="meta"><span class="emp">JDREL</span>
+        &middot; Remoto - Brasil</div>
+    </div>
+    <div class="nota"><b>62</b><span>Media</span></div>
+  </div>
+  <div class="tags"><span class="tag rem">Remoto</span><span class="tag">Remoto</span><span class="tag">Publicada ha 21d</span><span class="tag">Fonte: gupy</span></div>
+  <div class="linha ok">Cargo no titulo bate direto com o perfil de suporte tecnico</div><div class="linha ok">Competencias em comum: Atendimento ao usuário</div><div class="linha ok">Vaga remota (sua preferencia)</div><div class="linha ok">Nivel compativel (tecnico / junior / pleno)</div>
+  <div class="acoes">
+    <a class="prim" href="https://jdrel.gupy.io/job/eyJqb2JJZCI6MTI5MzY1MDcsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal" target="_blank" rel="noopener">Abrir e candidatar</a>
+    
+  </div>
+  
+</article>
+<article class="vaga Media" data-f="todas media remoto">
+  <div class="topo">
+    <div>
+      <h3><a href="https://weworkremotely.com/remote-jobs/beyondtrust-technical-support-engineer?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=remote-customer-support-jobs" target="_blank" rel="noopener">Technical Support Engineer</a></h3>
+      <div class="meta"><span class="emp">BeyondTrust</span>
+        &middot; Remoto (Remoto)</div>
+    </div>
+    <div class="nota"><b>61</b><span>Media</span></div>
+  </div>
+  <div class="tags"><span class="tag rem">Remoto</span><span class="tag">Remoto</span><span class="tag">Publicada ha 6d</span><span class="tag">Fonte: weworkremotely</span></div>
+  <div class="linha ok">Cargo no titulo bate direto com o perfil de suporte tecnico</div><div class="linha ok">Competencias em comum: Windows, Active Directory</div><div class="linha ok">Vaga remota (sua preferencia)</div>
+  <div class="acoes">
+    <a class="prim" href="https://weworkremotely.com/remote-jobs/beyondtrust-technical-support-engineer?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=remote-customer-support-jobs" target="_blank" rel="noopener">Abrir e candidatar</a>
+    
+  </div>
+  
+</article>
+<article class="vaga Media" data-f="todas media remoto">
+  <div class="topo">
+    <div>
+      <h3><a href="https://weworkremotely.com/remote-jobs/fansapi-technical-support-engineer-laravel-php?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=remote-customer-support-jobs" target="_blank" rel="noopener">Technical Support Engineer (Laravel/PHP)</a></h3>
+      <div class="meta"><span class="emp">FansAPI</span>
+        &middot; Remoto (Remoto)</div>
+    </div>
+    <div class="nota"><b>60</b><span>Media</span></div>
+  </div>
+  <div class="tags"><span class="tag rem">Remoto</span><span class="tag">Remoto</span><span class="tag">Publicada ha 0d</span><span class="tag">Fonte: weworkremotely</span></div>
+  <div class="linha ok">Cargo no titulo bate direto com o perfil de suporte tecnico</div><div class="linha ok">Competencias em comum: Chamados / ticket</div><div class="linha ok">Vaga remota (sua preferencia)</div><div class="linha ok">Publicada ha 0 dia(s)</div>
+  <div class="acoes">
+    <a class="prim" href="https://weworkremotely.com/remote-jobs/fansapi-technical-support-engineer-laravel-php?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=remote-customer-support-jobs" target="_blank" rel="noopener">Abrir e candidatar</a>
+    
+  </div>
+  
+</article>
+<article class="vaga Media" data-f="todas media remoto">
+  <div class="topo">
+    <div>
+      <h3><a href="https://jobicy.com/jobs/168906-technical-support-engineer-singapore" target="_blank" rel="noopener">Technical Support Engineer, Singapore</a></h3>
+      <div class="meta"><span class="emp">Customer.io</span>
+        &middot; Remoto (Singapore)</div>
+    </div>
+    <div class="nota"><b>60</b><span>Media</span></div>
+  </div>
+  <div class="tags"><span class="tag rem">Remoto</span><span class="tag">Remoto</span><span class="tag">Publicada ha 1d</span><span class="tag">Fonte: jobicy</span></div>
+  <div class="linha ok">Cargo no titulo bate direto com o perfil de suporte tecnico</div><div class="linha ok">Competencias em comum: Chamados / ticket</div><div class="linha ok">Vaga remota (sua preferencia)</div><div class="linha ok">Publicada ha 1 dia(s)</div>
+  <div class="acoes">
+    <a class="prim" href="https://jobicy.com/jobs/168906-technical-support-engineer-singapore" target="_blank" rel="noopener">Abrir e candidatar</a>
+    
+  </div>
+  
+</article>
+<article class="vaga Media" data-f="todas media remoto">
+  <div class="topo">
+    <div>
+      <h3><a href="https://jobicy.com/jobs/168831-technical-support-engineer-2-4" target="_blank" rel="noopener">Technical Support engineer 2</a></h3>
+      <div class="meta"><span class="emp">Twilio</span>
+        &middot; Remoto (Japan)</div>
+    </div>
+    <div class="nota"><b>60</b><span>Media</span></div>
+  </div>
+  <div class="tags"><span class="tag rem">Remoto</span><span class="tag">Remoto</span><span class="tag">Publicada ha 2d</span><span class="tag">Fonte: jobicy</span></div>
+  <div class="linha ok">Cargo no titulo bate direto com o perfil de suporte tecnico</div><div class="linha ok">Competencias em comum: Chamados / ticket</div><div class="linha ok">Vaga remota (sua preferencia)</div><div class="linha ok">Publicada ha 2 dia(s)</div>
+  <div class="acoes">
+    <a class="prim" href="https://jobicy.com/jobs/168831-technical-support-engineer-2-4" target="_blank" rel="noopener">Abrir e candidatar</a>
+    
+  </div>
+  
+</article>
+<article class="vaga Media" data-f="todas media remoto">
+  <div class="topo">
+    <div>
+      <h3><a href="https://gaudium.gupy.io/job/eyJqb2JJZCI6MTMwMjE2OTUsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal" target="_blank" rel="noopener">Analista de Suporte</a></h3>
+      <div class="meta"><span class="emp">Gaudium</span>
+        &middot; Remoto - Brasil</div>
+    </div>
+    <div class="nota"><b>57</b><span>Media</span></div>
+  </div>
+  <div class="tags"><span class="tag rem">Remoto</span><span class="tag">Remoto</span><span class="tag">Publicada ha 4d</span><span class="tag">Fonte: gupy</span></div>
+  <div class="linha ok">Cargo no titulo bate direto com o perfil de suporte tecnico</div><div class="linha ok">Competencias em comum: Atendimento ao usuário</div><div class="linha ok">Vaga remota (sua preferencia)</div>
+  <div class="acoes">
+    <a class="prim" href="https://gaudium.gupy.io/job/eyJqb2JJZCI6MTMwMjE2OTUsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal" target="_blank" rel="noopener">Abrir e candidatar</a>
+    
+  </div>
+  
+</article>
+<article class="vaga Media" data-f="todas media remoto">
+  <div class="topo">
+    <div>
+      <h3><a href="https://jobicy.com/jobs/161075-technical-support-engineer-8" target="_blank" rel="noopener">Technical Support Engineer</a></h3>
+      <div class="meta"><span class="emp">Clipboard</span>
+        &middot; Remoto (APAC)</div>
+    </div>
+    <div class="nota"><b>57</b><span>Media</span></div>
+  </div>
+  <div class="tags"><span class="tag rem">Remoto</span><span class="tag">Remoto</span><span class="tag">Publicada ha 4d</span><span class="tag">Fonte: jobicy</span></div>
+  <div class="linha ok">Cargo no titulo bate direto com o perfil de suporte tecnico</div><div class="linha ok">Competencias em comum: Chamados / ticket</div><div class="linha ok">Vaga remota (sua preferencia)</div>
+  <div class="acoes">
+    <a class="prim" href="https://jobicy.com/jobs/161075-technical-support-engineer-8" target="_blank" rel="noopener">Abrir e candidatar</a>
+    
+  </div>
+  
+</article>
+<article class="vaga Media" data-f="todas media remoto">
+  <div class="topo">
+    <div>
+      <h3><a href="https://remoteOK.com/remote-jobs/remote-technical-support-engineer-contract-certifyos-1138829" target="_blank" rel="noopener">Technical Support Engineer Contract</a></h3>
+      <div class="meta"><span class="emp">CertifyOS</span>
+        &middot; Remoto (Bengaluru)</div>
+    </div>
+    <div class="nota"><b>57</b><span>Media</span></div>
+  </div>
+  <div class="tags"><span class="tag rem">Remoto</span><span class="tag">Remoto</span><span class="tag">Publicada ha 5d</span><span class="tag">Fonte: remoteok</span></div>
+  <div class="linha ok">Cargo no titulo bate direto com o perfil de suporte tecnico</div><div class="linha ok">Competencias em comum: Chamados / ticket</div><div class="linha ok">Vaga remota (sua preferencia)</div>
+  <div class="acoes">
+    <a class="prim" href="https://remoteOK.com/remote-jobs/remote-technical-support-engineer-contract-certifyos-1138829" target="_blank" rel="noopener">Abrir e candidatar</a>
+    
+  </div>
+  
+</article>
+<article class="vaga Media" data-f="todas media remoto">
+  <div class="topo">
+    <div>
+      <h3><a href="https://weworkremotely.com/remote-jobs/customer-io-technical-support-engineer-canada?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=remote-customer-support-jobs" target="_blank" rel="noopener">Technical Support Engineer, Canada</a></h3>
+      <div class="meta"><span class="emp">Customer.io</span>
+        &middot; Remoto (Remoto)</div>
+    </div>
+    <div class="nota"><b>57</b><span>Media</span></div>
+  </div>
+  <div class="tags"><span class="tag rem">Remoto</span><span class="tag">Remoto</span><span class="tag">Publicada ha 6d</span><span class="tag">Fonte: weworkremotely</span></div>
+  <div class="linha ok">Cargo no titulo bate direto com o perfil de suporte tecnico</div><div class="linha ok">Competencias em comum: Chamados / ticket</div><div class="linha ok">Vaga remota (sua preferencia)</div>
+  <div class="acoes">
+    <a class="prim" href="https://weworkremotely.com/remote-jobs/customer-io-technical-support-engineer-canada?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=remote-customer-support-jobs" target="_blank" rel="noopener">Abrir e candidatar</a>
+    
+  </div>
+  
+</article>
+<article class="vaga Media" data-f="todas media remoto novas">
+  <div class="topo">
+    <div>
+      <h3><a href="https://www.arbeitnow.co.uk/jobs/companies/avk/remote-field-service-engineer-diesel-415611" target="_blank" rel="noopener">Field Service Engineer - Diesel</a></h3>
+      <div class="meta"><span class="emp">Avk</span>
+        &middot; Remoto (Remote UK)</div>
+    </div>
+    <div class="nota"><b>56</b><span>Media</span></div>
+  </div>
+  <div class="tags"><span class="tag rem">Remoto</span><span class="tag">Remoto</span><span class="tag nova">Nova hoje</span><span class="tag">Publicada ha 0d</span><span class="tag">Fonte: arbeitnow</span></div>
+  <div class="linha ok">Cargo no titulo bate direto com o perfil de suporte tecnico</div><div class="linha ok">Vaga remota (sua preferencia)</div><div class="linha ok">Publicada ha 0 dia(s)</div>
+  <div class="acoes">
+    <a class="prim" href="https://www.arbeitnow.co.uk/jobs/companies/avk/remote-field-service-engineer-diesel-415611" target="_blank" rel="noopener">Abrir e candidatar</a>
+    
+  </div>
+  
+</article>
+<article class="vaga Media" data-f="todas media remoto">
+  <div class="topo">
+    <div>
+      <h3><a href="https://softexpert.gupy.io/job/eyJqb2JJZCI6MTMwMzEwMDksInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal" target="_blank" rel="noopener">Técnico(a) de Suporte</a></h3>
+      <div class="meta"><span class="emp">Carreiras SoftExpert</span>
+        &middot; Remoto - Brasil</div>
+    </div>
+    <div class="nota"><b>56</b><span>Media</span></div>
+  </div>
+  <div class="tags"><span class="tag rem">Remoto</span><span class="tag">Remoto</span><span class="tag">Publicada ha 1d</span><span class="tag">Fonte: gupy</span></div>
+  <div class="linha ok">A descricao cita atividades de suporte tecnico</div><div class="linha ok">Competencias em comum: Windows, Redes TCP/IP, Chamados / ticket, Atendimento ao usuário</div><div class="linha ok">Vaga remota (sua preferencia)</div><div class="linha ok">Nivel compativel (tecnico / junior / pleno)</div><div class="linha ok">Publicada ha 1 dia(s)</div><div class="linha al">O titulo nao e de suporte - confira se a vaga e mesmo da area</div>
+  <div class="acoes">
+    <a class="prim" href="https://softexpert.gupy.io/job/eyJqb2JJZCI6MTMwMzEwMDksInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal" target="_blank" rel="noopener">Abrir e candidatar</a>
+    
+  </div>
+  
+</article>
+<article class="vaga Media" data-f="todas media remoto">
+  <div class="topo">
+    <div>
+      <h3><a href="https://weworkremotely.com/remote-jobs/henry-schein-one-support-technician-v?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=remote-customer-support-jobs" target="_blank" rel="noopener">Support Technician V</a></h3>
+      <div class="meta"><span class="emp">Henry Schein One</span>
+        &middot; Remoto (Remoto)</div>
+    </div>
+    <div class="nota"><b>55</b><span>Media</span></div>
+  </div>
+  <div class="tags"><span class="tag rem">Remoto</span><span class="tag">Remoto</span><span class="tag">Publicada ha 4d</span><span class="tag">Fonte: weworkremotely</span></div>
+  <div class="linha ok">Cargo no titulo bate direto com o perfil de suporte tecnico</div><div class="linha ok">Competencias em comum: Hardware / manutenção, Chamados / ticket</div><div class="linha ok">Vaga remota (sua preferencia)</div><div class="linha al">Pede ensino superior completo (voce tem tecnico)</div>
+  <div class="acoes">
+    <a class="prim" href="https://weworkremotely.com/remote-jobs/henry-schein-one-support-technician-v?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=remote-customer-support-jobs" target="_blank" rel="noopener">Abrir e candidatar</a>
+    
+  </div>
+  
+</article>
+<article class="vaga Media" data-f="todas media remoto">
+  <div class="topo">
+    <div>
+      <h3><a href="https://spread.gupy.io/job/eyJqb2JJZCI6MTI5NDgyMjIsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal" target="_blank" rel="noopener">TÉCNICO DE ATENDIMENTO JR (CAMPOS DOS GOYTACAZES - RJ)</a></h3>
+      <div class="meta"><span class="emp">Spread Tecnologia</span>
+        &middot; Remoto - Brasil</div>
+    </div>
+    <div class="nota"><b>54</b><span>Media</span></div>
+  </div>
+  <div class="tags"><span class="tag rem">Remoto</span><span class="tag">Remoto</span><span class="tag">Publicada ha 19d</span><span class="tag">Fonte: gupy</span></div>
+  <div class="linha ok">A descricao cita atividades de suporte tecnico</div><div class="linha ok">Competencias em comum: Windows, Redes TCP/IP, Hardware / manutenção, Chamados / ticket, Atendimento ao usuário</div><div class="linha ok">Vaga remota (sua preferencia)</div><div class="linha ok">Nivel compativel (tecnico / junior / pleno)</div><div class="linha al">O titulo nao e de suporte - confira se a vaga e mesmo da area</div>
+  <div class="acoes">
+    <a class="prim" href="https://spread.gupy.io/job/eyJqb2JJZCI6MTI5NDgyMjIsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal" target="_blank" rel="noopener">Abrir e candidatar</a>
+    
+  </div>
+  
+</article>
+<article class="vaga Media" data-f="todas media remoto">
+  <div class="topo">
+    <div>
+      <h3><a href="https://weworkremotely.com/remote-jobs/bitwarden-implementation-engineer-customer-support-apac?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=remote-customer-support-jobs" target="_blank" rel="noopener">Implementation Engineer, Customer Support (APAC)</a></h3>
+      <div class="meta"><span class="emp">Bitwarden</span>
+        &middot; Remoto (Remoto)</div>
+    </div>
+    <div class="nota"><b>50</b><span>Media</span></div>
+  </div>
+  <div class="tags"><span class="tag rem">Remoto</span><span class="tag">Remoto</span><span class="tag">Publicada ha 22d</span><span class="tag">Fonte: weworkremotely</span></div>
+  <div class="linha ok">Cargo no titulo e proximo do perfil</div><div class="linha ok">Competencias em comum: Windows, Redes TCP/IP, Active Directory, Linux</div><div class="linha ok">Vaga remota (sua preferencia)</div>
+  <div class="acoes">
+    <a class="prim" href="https://weworkremotely.com/remote-jobs/bitwarden-implementation-engineer-customer-support-apac?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=remote-customer-support-jobs" target="_blank" rel="noopener">Abrir e candidatar</a>
+    
+  </div>
+  
+</article>
+<article class="vaga Media" data-f="todas media remoto">
+  <div class="topo">
+    <div>
+      <h3><a href="https://vempralibbs.gupy.io/job/eyJqb2JJZCI6MTMwMTAyMjUsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal" target="_blank" rel="noopener">Consultor de Infraestrutura de TI (Exclusiva para pessoa com deficiência)</a></h3>
+      <div class="meta"><span class="emp">Libbs Farmacêutica</span>
+        &middot; Remoto - Brasil</div>
+    </div>
+    <div class="nota"><b>49</b><span>Media</span></div>
+  </div>
+  <div class="tags"><span class="tag rem">Remoto</span><span class="tag">Remoto</span><span class="tag">Publicada ha 6d</span><span class="tag">Fonte: gupy</span></div>
+  <div class="linha ok">Cargo no titulo e proximo do perfil</div><div class="linha ok">Competencias em comum: Redes TCP/IP, Wi-Fi / roteadores, Backup</div><div class="linha ok">Vaga remota (sua preferencia)</div><div class="linha al">Vaga sinalizada para PcD - confira se e exclusiva</div>
+  <div class="acoes">
+    <a class="prim" href="https://vempralibbs.gupy.io/job/eyJqb2JJZCI6MTMwMTAyMjUsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal" target="_blank" rel="noopener">Abrir e candidatar</a>
+    
+  </div>
+  
+</article>
+<article class="vaga Media" data-f="todas media remoto">
+  <div class="topo">
+    <div>
+      <h3><a href="https://vempralibbs.gupy.io/job/eyJqb2JJZCI6MTMwMDcxMjcsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal" target="_blank" rel="noopener">Consultor(a) de Infraestrutura de TI</a></h3>
+      <div class="meta"><span class="emp">Libbs Farmacêutica</span>
+        &middot; Remoto - Brasil</div>
+    </div>
+    <div class="nota"><b>49</b><span>Media</span></div>
+  </div>
+  <div class="tags"><span class="tag rem">Remoto</span><span class="tag">Remoto</span><span class="tag">Publicada ha 6d</span><span class="tag">Fonte: gupy</span></div>
+  <div class="linha ok">Cargo no titulo e proximo do perfil</div><div class="linha ok">Competencias em comum: Redes TCP/IP, Wi-Fi / roteadores, Backup</div><div class="linha ok">Vaga remota (sua preferencia)</div>
+  <div class="acoes">
+    <a class="prim" href="https://vempralibbs.gupy.io/job/eyJqb2JJZCI6MTMwMDcxMjcsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal" target="_blank" rel="noopener">Abrir e candidatar</a>
+    
+  </div>
+  
+</article>
+<article class="vaga Media" data-f="todas media remoto">
+  <div class="topo">
+    <div>
+      <h3><a href="https://remotive.com/remote-jobs/information-technology/tier-iii-service-desk-engineer-2091045" target="_blank" rel="noopener">Tier III Service Desk Engineer</a></h3>
+      <div class="meta"><span class="emp">Unio Digital</span>
+        &middot; Remoto (Worldwide)</div>
+    </div>
+    <div class="nota"><b>47</b><span>Media</span></div>
+  </div>
+  <div class="tags"><span class="tag rem">Remoto</span><span class="tag">Remoto</span><span class="tag">Publicada ha 8d</span><span class="tag">Fonte: remotive</span></div>
+  <div class="linha ok">Cargo no titulo bate direto com o perfil de suporte tecnico</div><div class="linha ok">Competencias em comum: Pacote Office, Hardware / manutenção, Chamados / ticket, Active Directory</div><div class="linha ok">Vaga remota (sua preferencia)</div><div class="linha al">Senioridade alta: pode pedir mais que o seu perfil formal</div>
+  <div class="acoes">
+    <a class="prim" href="https://remotive.com/remote-jobs/information-technology/tier-iii-service-desk-engineer-2091045" target="_blank" rel="noopener">Abrir e candidatar</a>
+    
+  </div>
+  
+</article>
+<article class="vaga Baixa" data-f="todas baixa remoto">
+  <div class="topo">
+    <div>
+      <h3><a href="https://weworkremotely.com/remote-jobs/disabled-veteran-solutions-customer-service-agent-fully-remote?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=remote-customer-support-jobs" target="_blank" rel="noopener">Customer Service Agent - Fully Remote</a></h3>
+      <div class="meta"><span class="emp">Disabled Veteran Solutions</span>
+        &middot; Remoto (Remoto)</div>
+    </div>
+    <div class="nota"><b>44</b><span>Baixa</span></div>
+  </div>
+  <div class="tags"><span class="tag rem">Remoto</span><span class="tag">Remoto</span><span class="tag">Publicada ha 2d</span><span class="tag">Fonte: weworkremotely</span></div>
+  <div class="linha ok">A descricao cita atividades de suporte tecnico</div><div class="linha ok">Competencias em comum: Windows, Wi-Fi / roteadores, Chamados / ticket</div><div class="linha ok">Vaga remota (sua preferencia)</div><div class="linha ok">Publicada ha 2 dia(s)</div><div class="linha al">O titulo nao e de suporte - confira se a vaga e mesmo da area</div>
+  <div class="acoes">
+    <a class="prim" href="https://weworkremotely.com/remote-jobs/disabled-veteran-solutions-customer-service-agent-fully-remote?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=remote-customer-support-jobs" target="_blank" rel="noopener">Abrir e candidatar</a>
+    
+  </div>
+  
+</article>
+<article class="vaga Baixa" data-f="todas baixa remoto">
+  <div class="topo">
+    <div>
+      <h3><a href="https://jobicy.com/jobs/161946-customer-support-coach-integrations" target="_blank" rel="noopener">Customer Support Coach – Integrations</a></h3>
+      <div class="meta"><span class="emp">Cloudbeds</span>
+        &middot; Remoto (Thailand)</div>
+    </div>
+    <div class="nota"><b>44</b><span>Baixa</span></div>
+  </div>
+  <div class="tags"><span class="tag rem">Remoto</span><span class="tag">Remoto</span><span class="tag">Publicada ha 1d</span><span class="tag">Fonte: jobicy</span></div>
+  <div class="linha ok">Cargo no titulo e proximo do perfil</div><div class="linha ok">Competencias em comum: Chamados / ticket</div><div class="linha ok">Vaga remota (sua preferencia)</div><div class="linha ok">Publicada ha 1 dia(s)</div>
+  <div class="acoes">
+    <a class="prim" href="https://jobicy.com/jobs/161946-customer-support-coach-integrations" target="_blank" rel="noopener">Abrir e candidatar</a>
+    
+  </div>
+  
+</article>
+<article class="vaga Baixa" data-f="todas baixa remoto">
+  <div class="topo">
+    <div>
+      <h3><a href="https://weworkremotely.com/remote-jobs/datavant-cpc-processor-customer-support-i?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=remote-customer-support-jobs" target="_blank" rel="noopener">CPC Processor Customer Support I</a></h3>
+      <div class="meta"><span class="emp">Datavant</span>
+        &middot; Remoto (Remoto)</div>
+    </div>
+    <div class="nota"><b>42</b><span>Baixa</span></div>
+  </div>
+  <div class="tags"><span class="tag rem">Remoto</span><span class="tag">Remoto</span><span class="tag">Publicada ha 22d</span><span class="tag">Fonte: weworkremotely</span></div>
+  <div class="linha ok">Cargo no titulo e proximo do perfil</div><div class="linha ok">Vaga remota (sua preferencia)</div><div class="linha ok">Nivel compativel (tecnico / junior / pleno)</div>
+  <div class="acoes">
+    <a class="prim" href="https://weworkremotely.com/remote-jobs/datavant-cpc-processor-customer-support-i?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=remote-customer-support-jobs" target="_blank" rel="noopener">Abrir e candidatar</a>
+    
+  </div>
+  
+</article>
+<article class="vaga Baixa" data-f="todas baixa remoto">
+  <div class="topo">
+    <div>
+      <h3><a href="https://weworkremotely.com/remote-jobs/cypress-global-services-inc-customer-support-rep-csr-us-night-shift-work-from-home?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=remote-customer-support-jobs" target="_blank" rel="noopener">Customer Support Rep (CSR) US Night shift - Work from home</a></h3>
+      <div class="meta"><span class="emp">Cypress Global Services, Inc</span>
+        &middot; Remoto (Remoto)</div>
+    </div>
+    <div class="nota"><b>42</b><span>Baixa</span></div>
+  </div>
+  <div class="tags"><span class="tag rem">Remoto</span><span class="tag">Remoto</span><span class="tag">Publicada ha 18d</span><span class="tag">Fonte: weworkremotely</span></div>
+  <div class="linha ok">Cargo no titulo e proximo do perfil</div><div class="linha ok">Competencias em comum: Pacote Office, Chamados / ticket</div><div class="linha ok">Vaga remota (sua preferencia)</div>
+  <div class="acoes">
+    <a class="prim" href="https://weworkremotely.com/remote-jobs/cypress-global-services-inc-customer-support-rep-csr-us-night-shift-work-from-home?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=remote-customer-support-jobs" target="_blank" rel="noopener">Abrir e candidatar</a>
+    
+  </div>
+  
+</article>
+<article class="vaga Baixa" data-f="todas baixa remoto">
+  <div class="topo">
+    <div>
+      <h3><a href="https://weworkremotely.com/remote-jobs/flexport-security-engineer-corporate-security?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=remote-devops-sysadmin-jobs" target="_blank" rel="noopener">Security Engineer, Corporate Security</a></h3>
+      <div class="meta"><span class="emp">Flexport</span>
+        &middot; Remoto (Remoto)</div>
+    </div>
+    <div class="nota"><b>42</b><span>Baixa</span></div>
+  </div>
+  <div class="tags"><span class="tag rem">Remoto</span><span class="tag">Remoto</span><span class="tag">Publicada ha 26d</span><span class="tag">Fonte: weworkremotely-devops</span></div>
+  <div class="linha ok">A descricao cita atividades de suporte tecnico</div><div class="linha ok">Competencias em comum: Windows, Hardware / manutenção, Chamados / ticket, Antivírus</div><div class="linha ok">Vaga remota (sua preferencia)</div><div class="linha al">O titulo nao e de suporte - confira se a vaga e mesmo da area</div>
+  <div class="acoes">
+    <a class="prim" href="https://weworkremotely.com/remote-jobs/flexport-security-engineer-corporate-security?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=remote-devops-sysadmin-jobs" target="_blank" rel="noopener">Abrir e candidatar</a>
+    
+  </div>
+  
+</article>
+<article class="vaga Baixa" data-f="todas baixa remoto">
+  <div class="topo">
+    <div>
+      <h3><a href="https://jobicy.com/jobs/155304-technical-support-specialist-au" target="_blank" rel="noopener">Technical Support Specialist, AU</a></h3>
+      <div class="meta"><span class="emp">Nash</span>
+        &middot; Remoto (Australia)</div>
+    </div>
+    <div class="nota"><b>42</b><span>Baixa</span></div>
+  </div>
+  <div class="tags"><span class="tag rem">Remoto</span><span class="tag">Remoto</span><span class="tag">Publicada ha 0d</span><span class="tag">Fonte: jobicy</span></div>
+  <div class="linha ok">Cargo no titulo bate direto com o perfil de suporte tecnico</div><div class="linha ok">Competencias em comum: Windows, Chamados / ticket</div><div class="linha ok">Vaga remota (sua preferencia)</div><div class="linha ok">Publicada ha 0 dia(s)</div><div class="linha al">Senioridade alta: pode pedir mais que o seu perfil formal</div>
+  <div class="acoes">
+    <a class="prim" href="https://jobicy.com/jobs/155304-technical-support-specialist-au" target="_blank" rel="noopener">Abrir e candidatar</a>
+    
+  </div>
+  
+</article>
+<article class="vaga Baixa" data-f="todas baixa remoto">
+  <div class="topo">
+    <div>
+      <h3><a href="https://jobicy.com/jobs/161068-customer-support-engineer-uk-phaselaw" target="_blank" rel="noopener">Customer Support Engineer (UK) — Phaselaw</a></h3>
+      <div class="meta"><span class="emp">Pear VC</span>
+        &middot; Remoto (UK)</div>
+    </div>
+    <div class="nota"><b>41</b><span>Baixa</span></div>
+  </div>
+  <div class="tags"><span class="tag rem">Remoto</span><span class="tag">Remoto</span><span class="tag">Publicada ha 4d</span><span class="tag">Fonte: jobicy</span></div>
+  <div class="linha ok">Cargo no titulo e proximo do perfil</div><div class="linha ok">Competencias em comum: Chamados / ticket</div><div class="linha ok">Vaga remota (sua preferencia)</div>
+  <div class="acoes">
+    <a class="prim" href="https://jobicy.com/jobs/161068-customer-support-engineer-uk-phaselaw" target="_blank" rel="noopener">Abrir e candidatar</a>
+    
+  </div>
+  
+</article>
+<article class="vaga Baixa" data-f="todas baixa remoto">
+  <div class="topo">
+    <div>
+      <h3><a href="https://jobicy.com/jobs/168278-supplier-success-professional-b2b-customer-support-spanish-english-req-italian-preferred" target="_blank" rel="noopener">Supplier Success Professional (B2B Customer Support) - Spanish/English req, Italian preferred</a></h3>
+      <div class="meta"><span class="emp">Avetta, LLC</span>
+        &middot; Remoto (UK)</div>
+    </div>
+    <div class="nota"><b>41</b><span>Baixa</span></div>
+  </div>
+  <div class="tags"><span class="tag rem">Remoto</span><span class="tag">Remoto</span><span class="tag">Publicada ha 5d</span><span class="tag">Fonte: jobicy</span></div>
+  <div class="linha ok">Cargo no titulo e proximo do perfil</div><div class="linha ok">Competencias em comum: Windows</div><div class="linha ok">Vaga remota (sua preferencia)</div>
+  <div class="acoes">
+    <a class="prim" href="https://jobicy.com/jobs/168278-supplier-success-professional-b2b-customer-support-spanish-english-req-italian-preferred" target="_blank" rel="noopener">Abrir e candidatar</a>
+    
+  </div>
+  
+</article>
+<article class="vaga Baixa" data-f="todas baixa remoto">
+  <div class="topo">
+    <div>
+      <h3><a href="https://vagasconfidenciaise.gupy.io/job/eyJqb2JJZCI6MTI4Nzc5OTMsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal" target="_blank" rel="noopener">Coordenador(a) de Suporte Técnico e Atendimento ao Cliente</a></h3>
+      <div class="meta"><span class="emp">vagasconfidenciaise</span>
+        &middot; Remoto - Brasil</div>
+    </div>
+    <div class="nota"><b>40</b><span>Baixa</span></div>
+  </div>
+  <div class="tags"><span class="tag rem">Remoto</span><span class="tag">Remoto</span><span class="tag">Publicada ha 22d</span><span class="tag">Fonte: gupy</span></div>
+  <div class="linha ok">Cargo no titulo bate direto com o perfil de suporte tecnico</div><div class="linha ok">Competencias em comum: Chamados / ticket, VPN / acesso remoto, Atendimento ao usuário</div><div class="linha ok">Vaga remota (sua preferencia)</div><div class="linha al">Senioridade alta: pode pedir mais que o seu perfil formal</div>
+  <div class="acoes">
+    <a class="prim" href="https://vagasconfidenciaise.gupy.io/job/eyJqb2JJZCI6MTI4Nzc5OTMsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal" target="_blank" rel="noopener">Abrir e candidatar</a>
+    
+  </div>
+  
+</article>
+<article class="vaga Baixa" data-f="todas baixa remoto">
+  <div class="topo">
+    <div>
+      <h3><a href="https://jobicy.com/jobs/162107-customer-support-operations" target="_blank" rel="noopener">Customer Support Operations</a></h3>
+      <div class="meta"><span class="emp">Anima</span>
+        &middot; Remoto (UK)</div>
+    </div>
+    <div class="nota"><b>40</b><span>Baixa</span></div>
+  </div>
+  <div class="tags"><span class="tag rem">Remoto</span><span class="tag">Remoto</span><span class="tag">Publicada ha 0d</span><span class="tag">Fonte: jobicy</span></div>
+  <div class="linha ok">Cargo no titulo e proximo do perfil</div><div class="linha ok">Vaga remota (sua preferencia)</div><div class="linha ok">Publicada ha 0 dia(s)</div>
+  <div class="acoes">
+    <a class="prim" href="https://jobicy.com/jobs/162107-customer-support-operations" target="_blank" rel="noopener">Abrir e candidatar</a>
+    
+  </div>
+  
+</article>
+<article class="vaga Baixa" data-f="todas baixa remoto">
+  <div class="topo">
+    <div>
+      <h3><a href="https://jobicy.com/jobs/169038-techical-support-engineer" target="_blank" rel="noopener">Techical Support Engineer</a></h3>
+      <div class="meta"><span class="emp">Binance</span>
+        &middot; Remoto (Singapore)</div>
+    </div>
+    <div class="nota"><b>40</b><span>Baixa</span></div>
+  </div>
+  <div class="tags"><span class="tag rem">Remoto</span><span class="tag">Remoto</span><span class="tag">Publicada ha 1d</span><span class="tag">Fonte: jobicy</span></div>
+  <div class="linha ok">A descricao cita atividades de suporte tecnico</div><div class="linha ok">Competencias em comum: VPN / acesso remoto, Linux</div><div class="linha ok">Vaga remota (sua preferencia)</div><div class="linha ok">Publicada ha 1 dia(s)</div><div class="linha al">O titulo nao e de suporte - confira se a vaga e mesmo da area</div>
+  <div class="acoes">
+    <a class="prim" href="https://jobicy.com/jobs/169038-techical-support-engineer" target="_blank" rel="noopener">Abrir e candidatar</a>
+    
+  </div>
+  
+</article><h2 class="sec">Portugal (5)</h2>
+<article class="vaga Media" data-f="todas media pt novas">
+  <div class="topo">
+    <div>
+      <h3><a href="https://www.net-empregos.com/16369597/tecnico-de-informatica/" target="_blank" rel="noopener">Técnico de Informática</a></h3>
+      <div class="meta"><span class="emp">Empresa nao informada</span>
+        &middot; Portugal - Portugal (ver anuncio)</div>
+    </div>
+    <div class="nota"><b>59</b><span>Media</span></div>
+  </div>
+  <div class="tags"><span class="tag pt">Portugal</span><span class="tag nova">Nova hoje</span><span class="tag">Publicada ha 0d</span><span class="tag">Fonte: net-empregos</span></div>
+  <div class="linha ok">Cargo no titulo bate direto com o perfil de suporte tecnico</div><div class="linha ok">Vaga em Portugal</div><div class="linha ok">Nivel compativel (tecnico / junior / pleno)</div><div class="linha ok">Publicada ha 0 dia(s)</div><div class="linha al">Portugal exige autorizacao de trabalho na UE (visto de procura de trabalho, visto CPLP ou nacionalidade). Confirme se a empresa patrocina.</div>
+  <div class="acoes">
+    <a class="prim" href="https://www.net-empregos.com/16369597/tecnico-de-informatica/" target="_blank" rel="noopener">Abrir e candidatar</a>
+    
+  </div>
+  
+</article>
+<article class="vaga Media" data-f="todas media pt">
+  <div class="topo">
+    <div>
+      <h3><a href="https://www.net-empregos.com/16369400/tecnico-de-ti-m-f-penafiel/" target="_blank" rel="noopener">Técnico de TI (m/f) - Penafiel</a></h3>
+      <div class="meta"><span class="emp">Empresa nao informada</span>
+        &middot; Portugal - Portugal (ver anuncio)</div>
+    </div>
+    <div class="nota"><b>59</b><span>Media</span></div>
+  </div>
+  <div class="tags"><span class="tag pt">Portugal</span><span class="tag">Publicada ha 0d</span><span class="tag">Fonte: net-empregos</span></div>
+  <div class="linha ok">Cargo no titulo bate direto com o perfil de suporte tecnico</div><div class="linha ok">Vaga em Portugal</div><div class="linha ok">Nivel compativel (tecnico / junior / pleno)</div><div class="linha ok">Publicada ha 0 dia(s)</div><div class="linha al">Portugal exige autorizacao de trabalho na UE (visto de procura de trabalho, visto CPLP ou nacionalidade). Confirme se a empresa patrocina.</div>
+  <div class="acoes">
+    <a class="prim" href="https://www.net-empregos.com/16369400/tecnico-de-ti-m-f-penafiel/" target="_blank" rel="noopener">Abrir e candidatar</a>
+    
+  </div>
+  
+</article>
+<article class="vaga Media" data-f="todas media pt">
+  <div class="topo">
+    <div>
+      <h3><a href="https://www.net-empregos.com/16368935/field-service-representative-ref-125758/" target="_blank" rel="noopener">Field Service Representative Ref: 125758</a></h3>
+      <div class="meta"><span class="emp">Empresa nao informada</span>
+        &middot; Portugal - Portugal (ver anuncio)</div>
+    </div>
+    <div class="nota"><b>51</b><span>Media</span></div>
+  </div>
+  <div class="tags"><span class="tag pt">Portugal</span><span class="tag">Publicada ha 0d</span><span class="tag">Fonte: net-empregos</span></div>
+  <div class="linha ok">Cargo no titulo bate direto com o perfil de suporte tecnico</div><div class="linha ok">Vaga em Portugal</div><div class="linha ok">Publicada ha 0 dia(s)</div><div class="linha al">Portugal exige autorizacao de trabalho na UE (visto de procura de trabalho, visto CPLP ou nacionalidade). Confirme se a empresa patrocina.</div>
+  <div class="acoes">
+    <a class="prim" href="https://www.net-empregos.com/16368935/field-service-representative-ref-125758/" target="_blank" rel="noopener">Abrir e candidatar</a>
+    
+  </div>
+  
+</article>
+<article class="vaga Media" data-f="todas media pt">
+  <div class="topo">
+    <div>
+      <h3><a href="https://www.net-empregos.com/16368696/french-speaking-technical-support-sales-advisor-remote-portugal/" target="_blank" rel="noopener">French-Speaking Technical Support &amp;amp; Sales Advisor | Remote, Portugal</a></h3>
+      <div class="meta"><span class="emp">Empresa nao informada</span>
+        &middot; Portugal (remoto)</div>
+    </div>
+    <div class="nota"><b>51</b><span>Media</span></div>
+  </div>
+  <div class="tags"><span class="tag pt">Portugal</span><span class="tag">Remoto</span><span class="tag">Publicada ha 0d</span><span class="tag">Fonte: net-empregos</span></div>
+  <div class="linha ok">Cargo no titulo bate direto com o perfil de suporte tecnico</div><div class="linha ok">Vaga em Portugal</div><div class="linha ok">Publicada ha 0 dia(s)</div><div class="linha al">Portugal exige autorizacao de trabalho na UE (visto de procura de trabalho, visto CPLP ou nacionalidade). Confirme se a empresa patrocina.</div>
+  <div class="acoes">
+    <a class="prim" href="https://www.net-empregos.com/16368696/french-speaking-technical-support-sales-advisor-remote-portugal/" target="_blank" rel="noopener">Abrir e candidatar</a>
+    
+  </div>
+  
+</article>
+<article class="vaga Media" data-f="todas media pt">
+  <div class="topo">
+    <div>
+      <h3><a href="https://www.net-empregos.com/16368707/italian-speaking-technical-support-sales-advisor-remote-portugal/" target="_blank" rel="noopener">Italian-Speaking Technical Support &amp;amp; Sales Advisor | Remote, Portugal</a></h3>
+      <div class="meta"><span class="emp">Empresa nao informada</span>
+        &middot; Portugal (remoto)</div>
+    </div>
+    <div class="nota"><b>51</b><span>Media</span></div>
+  </div>
+  <div class="tags"><span class="tag pt">Portugal</span><span class="tag">Remoto</span><span class="tag">Publicada ha 0d</span><span class="tag">Fonte: net-empregos</span></div>
+  <div class="linha ok">Cargo no titulo bate direto com o perfil de suporte tecnico</div><div class="linha ok">Vaga em Portugal</div><div class="linha ok">Publicada ha 0 dia(s)</div><div class="linha al">Portugal exige autorizacao de trabalho na UE (visto de procura de trabalho, visto CPLP ou nacionalidade). Confirme se a empresa patrocina.</div>
+  <div class="acoes">
+    <a class="prim" href="https://www.net-empregos.com/16368707/italian-speaking-technical-support-sales-advisor-remote-portugal/" target="_blank" rel="noopener">Abrir e candidatar</a>
+    
+  </div>
+  
+</article><h2 class="sec">Outras (3)</h2>
+<article class="vaga Media" data-f="todas media global">
+  <div class="topo">
+    <div>
+      <h3><a href="https://www.arbeitnow.com/jobs/companies/mirantus-health/technical-support-agent-1st-level-berlin-184648" target="_blank" rel="noopener">Technical Support Agent 1st Level (m/w/d)</a></h3>
+      <div class="meta"><span class="emp">Mirantus Health</span>
+        &middot; Berlin</div>
+    </div>
+    <div class="nota"><b>47</b><span>Media</span></div>
+  </div>
+  <div class="tags"><span class="tag ">Global</span><span class="tag">Publicada ha 1d</span><span class="tag">Fonte: arbeitnow</span></div>
+  <div class="linha ok">Cargo no titulo bate direto com o perfil de suporte tecnico</div><div class="linha ok">Competencias em comum: Windows, Redes TCP/IP, Hardware / manutenção, Chamados / ticket</div><div class="linha ok">Publicada ha 1 dia(s)</div><div class="linha al">Pede ingles fluente/avancado</div>
+  <div class="acoes">
+    <a class="prim" href="https://www.arbeitnow.com/jobs/companies/mirantus-health/technical-support-agent-1st-level-berlin-184648" target="_blank" rel="noopener">Abrir e candidatar</a>
+    
+  </div>
+  
+</article>
+<article class="vaga Baixa" data-f="todas baixa global">
+  <div class="topo">
+    <div>
+      <h3><a href="https://www.arbeitnow.com/jobs/companies/nexus-deutschland/it-service-desk-berlin-398128" target="_blank" rel="noopener">IT- Service Desk</a></h3>
+      <div class="meta"><span class="emp">Nexus Deutschland</span>
+        &middot; Berlin</div>
+    </div>
+    <div class="nota"><b>44</b><span>Baixa</span></div>
+  </div>
+  <div class="tags"><span class="tag ">Global</span><span class="tag">Publicada ha 0d</span><span class="tag">Fonte: arbeitnow</span></div>
+  <div class="linha ok">Cargo no titulo bate direto com o perfil de suporte tecnico</div><div class="linha ok">Competencias em comum: Chamados / ticket</div><div class="linha ok">Publicada ha 0 dia(s)</div>
+  <div class="acoes">
+    <a class="prim" href="https://www.arbeitnow.com/jobs/companies/nexus-deutschland/it-service-desk-berlin-398128" target="_blank" rel="noopener">Abrir e candidatar</a>
+    
+  </div>
+  
+</article>
+<article class="vaga Baixa" data-f="todas baixa global">
+  <div class="topo">
+    <div>
+      <h3><a href="https://www.arbeitnow.com/jobs/companies/cribl/technical-support-engineer-berlin-179688" target="_blank" rel="noopener">Technical Support Engineer</a></h3>
+      <div class="meta"><span class="emp">Cribl</span>
+        &middot; Germany - Berlin</div>
+    </div>
+    <div class="nota"><b>44</b><span>Baixa</span></div>
+  </div>
+  <div class="tags"><span class="tag ">Global</span><span class="tag">Publicada ha 0d</span><span class="tag">Fonte: arbeitnow</span></div>
+  <div class="linha ok">Cargo no titulo bate direto com o perfil de suporte tecnico</div><div class="linha ok">Competencias em comum: Linux</div><div class="linha ok">Publicada ha 0 dia(s)</div>
+  <div class="acoes">
+    <a class="prim" href="https://www.arbeitnow.com/jobs/companies/cribl/technical-support-engineer-berlin-179688" target="_blank" rel="noopener">Abrir e candidatar</a>
+    
+  </div>
+  
+</article>
+<footer>
+  <b>Fontes consultadas nesta rodada</b>
+  <table><tr><td>gupy</td><td class="">ok</td><td>527 vagas</td></tr><tr><td>landing.jobs</td><td class="">ok</td><td>50 vagas</td></tr><tr><td>net-empregos</td><td class="">ok</td><td>2000 vagas</td></tr><tr><td>remotive</td><td class="">ok</td><td>11 vagas</td></tr><tr><td>remoteok</td><td class="">ok</td><td>100 vagas</td></tr><tr><td>jobicy</td><td class="">ok</td><td>146 vagas</td></tr><tr><td>himalayas</td><td class="">ok</td><td>20 vagas</td></tr><tr><td>arbeitnow</td><td class="">ok</td><td>900 vagas</td></tr><tr><td>feeds-remotos</td><td class="">ok</td><td>398 vagas</td></tr></table>
+  <p style="margin-top:12px">Relatorio gerado automaticamente. As cartas sao rascunhos
+  personalizados: revise antes de enviar. O envio da candidatura e sempre feito por voce
+  &mdash; o motivo esta no README, secao &ldquo;Por que o sistema nao se candidata sozinho&rdquo;.</p>
+</footer>
+</div><div id="toast"></div><script>
+const cartas = {};
+const faltaDados = false;
+function filtrar(f, botao){
+  document.querySelectorAll('.filtros button').forEach(b=>b.classList.remove('on'));
+  botao.classList.add('on');
+  document.querySelectorAll('.vaga').forEach(el=>{
+    el.style.display = (f==='todas' || (el.dataset.f||'').split(' ').includes(f)) ? '' : 'none';
+  });
+  document.querySelectorAll('h2.sec').forEach(h=>{
+    let n=h.nextElementSibling, vis=false;
+    while(n && n.classList.contains('vaga')){ if(n.style.display!=='none') vis=true; n=n.nextElementSibling; }
+    h.style.display = vis ? '' : 'none';
+  });
+}
+function copiar(id){
+  const t = cartas[id];
+  if(!t) return;
+  navigator.clipboard.writeText(t).then(()=>aviso(faltaDados
+      ? 'ATENCAO: carta copiada AINDA COM dados de exemplo - preencha e-mail e LinkedIn no config.json antes de enviar'
+      : 'Carta copiada - cole no formulario ou no e-mail'),
+    ()=>aviso('Nao consegui copiar. Abra "Ver kit" e copie a mao.'));
+}
+function aviso(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg; t.classList.add('on');
+  clearTimeout(window.__tt); window.__tt=setTimeout(()=>t.classList.remove('on'),2600);
+}
+</script></body></html>

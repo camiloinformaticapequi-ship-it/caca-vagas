@@ -171,5 +171,9 @@
     "ativa": false,
     "pasta": "",
     "_ajuda": "Pasta fora do projeto que recebe o resultado de cada dia: RELATORIO-DE-HOJE.html, a pasta relatorios/ com o historico e a pasta cartas/. Tipicamente uma pasta do Google Drive, para abrir no celular. O programa continua rodando do disco local: so o resultado e copiado."
+  },
+  "pagina_publica": {
+    "ativa": false,
+    "_ajuda": "Grava docs/index.html para o GitHub Pages: a lista de vagas SEM as cartas, que carregam telefone e e-mail. A gravacao e cancelada se algum dado de contato aparecer na pagina."
   }
 }

@@ -39,6 +39,7 @@ DIR_DADOS = RAIZ / "dados"
 DIR_RELATORIOS = RAIZ / "relatorios"
 DIR_CARTAS = RAIZ / "cartas_geradas"
 DIR_LOGS = RAIZ / "logs"
+DIR_PUBLICO = RAIZ / "docs"
 BANCO = DIR_DADOS / "vagas.db"
 
 try:
@@ -291,6 +292,55 @@ def copiar_resultado(cfg: dict, relatorio_do_dia: Path) -> None:
         log(f"Falha ao copiar para {destino}: {type(e).__name__}: {e}")
 
 
+def _contato_vazado(html: str, perfil: dict) -> list[str]:
+    """
+    Procura dados de contato no HTML que vai para a internet aberta.
+
+    Compara tambem so os digitos do telefone: "(37) 99976-2806" e
+    "37999762806" sao o mesmo numero para quem quiser liga-lo.
+    """
+    achados = []
+    baixo = html.lower()
+    for campo in ("telefone", "email", "linkedin"):
+        valor = (perfil.get(campo) or "").strip()
+        if valor and len(valor) > 5 and valor.lower() in baixo:
+            achados.append(f"{campo} ({valor})")
+
+    digitos = re.sub(r"\D", "", perfil.get("telefone") or "")
+    if len(digitos) >= 10 and digitos in re.sub(r"\D", "", html):
+        achados.append("telefone sem formatacao")
+    return achados
+
+
+def publicar_pagina(cfg, vagas, diagnostico, novas_ids) -> None:
+    """
+    Grava docs/index.html: a mesma lista de vagas, SEM as cartas.
+
+    O relatorio completo traz telefone, e-mail e LinkedIn dezenas de vezes,
+    dentro das cartas que o botao "Copiar carta" usa. Esta pagina e servida
+    pelo GitHub Pages na internet aberta, entao sai sem cartas.
+
+    Se mesmo assim sobrar algum dado de contato, a pagina NAO e gravada.
+    Ficar sem pagina e melhor do que publicar telefone: o GitHub guarda o
+    historico, entao um vazamento desses nao se desfaz apagando o arquivo.
+    """
+    if not (cfg.get("pagina_publica") or {}).get("ativa"):
+        return
+
+    # pacotes vazio = nenhuma carta no HTML e nenhum botao de copiar
+    html = mod_relatorio.gerar_html(vagas, {}, diagnostico, cfg, novas_ids)
+
+    vazou = _contato_vazado(html, cfg["perfil"])
+    if vazou:
+        log("PAGINA PUBLICA NAO GRAVADA - dado de contato encontrado: " + ", ".join(vazou))
+        return
+
+    DIR_PUBLICO.mkdir(parents=True, exist_ok=True)
+    escrever_texto(DIR_PUBLICO / "index.html", html)
+    escrever_texto(DIR_PUBLICO / ".nojekyll", "")
+    log(f"Pagina publica gravada em docs/index.html ({len(vagas)} vagas, sem cartas)")
+
+
 # ----------------------------------------------------------------- rodada
 
 
@@ -365,6 +415,7 @@ def executar(args) -> int:
         log(f"Atencao: {len(erros)} fonte(s) falharam nesta rodada (detalhe no rodape do relatorio)")
 
     copiar_resultado(cfg, caminho)
+    publicar_pagina(cfg, aprovadas, fontes.DIAGNOSTICO, novas_ids)
 
     if not args.sem_email:
         try:
