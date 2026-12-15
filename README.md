@@ -254,6 +254,45 @@ podem ser de vagas às quais você já se candidatou.
 Se a pasta não existir na hora da busca (Drive desconectado, pen drive
 removido), o programa anota no log e segue — a busca do dia não se perde.
 
+## Página pública das vagas (GitHub Pages)
+
+A lista de vagas pode ficar numa página aberta na internet, para abrir de
+qualquer lugar sem instalar nada:
+
+**https://camiloinformaticapequi-ship-it.github.io/caca-vagas/**
+
+Em `config.json`:
+
+```json
+"pagina_publica": {
+  "ativa": true,
+  "enviar_ao_github": true
+}
+```
+
+A cada busca, o programa grava `docs/index.html` e envia ao GitHub. O
+GitHub Pages republica sozinho em cerca de um minuto.
+
+### Por que essa página não traz as cartas
+
+O relatório completo embute as cartas de apresentação, e cada uma termina
+com telefone, e-mail e LinkedIn. No relatório de um dia qualquer isso dá
+**45 repetições de cada dado**.
+
+A página pública sai sem as cartas. E há uma trava: antes de gravar, o
+programa procura telefone, e-mail e LinkedIn no HTML; se achar qualquer
+um, **não grava a página** e anota o motivo no log.
+
+A comparação do telefone usa só os dígitos, então `(37) 99999-9999`,
+`37 99999 9999` e `37999999999` são pegos do mesmo jeito.
+
+Isso é deliberadamente rígido porque o estrago não teria volta: o Git
+guarda o histórico, então apagar o arquivo depois não apaga o dado — ele
+continua recuperável em qualquer cópia do repositório, e já teria sido
+indexado. Ficar um dia sem página é o lado seguro do erro.
+
+As cartas continuam no seu computador e na pasta do Drive.
+
 ## Comandos
 
 ```powershell

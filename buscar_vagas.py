@@ -22,6 +22,7 @@ import re
 import shutil
 import smtplib
 import sqlite3
+import subprocess
 import sys
 import traceback
 import webbrowser
@@ -341,6 +342,64 @@ def publicar_pagina(cfg, vagas, diagnostico, novas_ids) -> None:
     log(f"Pagina publica gravada em docs/index.html ({len(vagas)} vagas, sem cartas)")
 
 
+def _achar_git() -> str | None:
+    """O git costuma estar no PATH; se nao estiver, procura onde ele se instala."""
+    for caminho in ("git",
+                    r"C:\Program Files\Git\cmd\git.exe",
+                    r"C:\Program Files\Git\ucrt64\bin\git.exe",
+                    r"C:\Program Files (x86)\Git\cmd\git.exe"):
+        try:
+            subprocess.run([caminho, "--version"], capture_output=True, timeout=20, check=True)
+            return caminho
+        except (OSError, subprocess.SubprocessError):
+            continue
+    return None
+
+
+def enviar_pagina_ao_github(cfg) -> None:
+    """
+    Envia docs/index.html ao GitHub, atualizando a pagina publica do dia.
+
+    Roda depois de publicar_pagina, que ja recusou gravar o arquivo se
+    houvesse dado de contato nele. Falha aqui (sem rede, credencial
+    expirada, alguem empurrou algo antes) nao derruba a busca: fica o
+    aviso no log e a pagina continua com a versao anterior.
+    """
+    if not (cfg.get("pagina_publica") or {}).get("enviar_ao_github"):
+        return
+    if not (DIR_PUBLICO / "index.html").exists():
+        return
+
+    git = _achar_git()
+    if git is None:
+        log("git nao encontrado; pagina publica nao enviada")
+        return
+
+    def rodar(*args):
+        return subprocess.run([git, *args], cwd=str(RAIZ),
+                              capture_output=True, text=True, timeout=180)
+
+    try:
+        # Sem mudanca nenhuma, nao vale sujar o historico com commit vazio.
+        if rodar("diff", "--quiet", "--", "docs").returncode == 0:
+            log("Pagina publica sem alteracoes; nada enviado")
+            return
+
+        rodar("add", "--", "docs")
+        r = rodar("commit", "-m", f"Vagas de {date.today().isoformat()}")
+        if r.returncode != 0 and "nothing to commit" not in (r.stdout + r.stderr):
+            log(f"Falha ao registrar a pagina: {(r.stderr or r.stdout).strip()[:200]}")
+            return
+
+        r = rodar("push", "origin", "HEAD")
+        if r.returncode != 0:
+            log(f"Falha ao enviar a pagina ao GitHub: {(r.stderr or r.stdout).strip()[:200]}")
+            return
+        log("Pagina publica atualizada no GitHub")
+    except subprocess.SubprocessError as e:
+        log(f"Falha ao enviar a pagina: {type(e).__name__}: {e}")
+
+
 # ----------------------------------------------------------------- rodada
 
 
@@ -416,6 +475,7 @@ def executar(args) -> int:
 
     copiar_resultado(cfg, caminho)
     publicar_pagina(cfg, aprovadas, fontes.DIAGNOSTICO, novas_ids)
+    enviar_pagina_ao_github(cfg)
 
     if not args.sem_email:
         try:
