@@ -140,6 +140,23 @@ exatamente o que respondeu e o que falhou.
 
 ---
 
+## Alcance da varredura
+
+Cada rodada consulta 10 fontes e junta cerca de 4.400 anúncios, que viram
+~3.200 depois de remover repetidos e ~74 depois da filtragem por perfil.
+
+Fontes que **não** entraram, e por quê:
+
+| Fonte | Motivo |
+|---|---|
+| Indeed | responde 403 a acesso automatizado |
+| Vagas.com | protegido por Cloudflare — não vou contornar |
+| Working Nomads | testado: 39 vagas no total, nenhuma de suporte |
+| Catho, InfoJobs | sem acesso programático público |
+
+Testei cada uma antes de decidir. Adicionar fonte que não entrega vaga
+só acrescenta mais uma coisa para quebrar em silêncio.
+
 ## Como a nota é calculada
 
 Começa em zero e soma:

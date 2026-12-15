@@ -71,7 +71,7 @@
       "suporte tecnico",
       "tecnico helpdesk"
     ],
-    "max_resultados_por_termo": 100,
+    "max_resultados_por_termo": 300,
     "dias_maximos_publicacao": 45,
     "nota_minima_para_relatorio": 40,
     "nota_minima_para_carta": 60,

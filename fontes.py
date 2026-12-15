@@ -198,7 +198,10 @@ def _rss(url: str) -> list[dict]:
     for it in raiz.iter("item"):
         def pega(tag: str) -> str:
             el = it.find(tag)
-            return (el.text or "").strip() if el is not None and el.text else ""
+            bruto = (el.text or "").strip() if el is not None and el.text else ""
+            # Alguns feeds escapam duas vezes: o leitor de XML desfaz uma
+            # camada e sobra "&amp;" visivel no titulo. Desfaz a que sobrou.
+            return html.unescape(bruto) if "&" in bruto else bruto
 
         itens.append(
             {
@@ -294,9 +297,14 @@ def gupy(termos: list[str], max_por_termo: int = 100) -> list[dict]:
                         descricao=_texto_limpo(j.get("description")),
                         tags=str(j.get("type") or ""),
                     )
-                total = (resposta.get("pagination") or {}).get("total", 0)
                 deslocamento += lote
-                if deslocamento >= int(total or 0):
+                # NAO use resposta["pagination"]["total"]: a Gupy devolve ali
+                # o limite que voce pediu, nao o numero real de vagas. Com
+                # limit=100 ela responde total=100 mesmo havendo 157, e o laco
+                # parava sempre na primeira pagina - 57 vagas perdidas so no
+                # termo "suporte tecnico". O sinal confiavel e a pagina vir
+                # mais curta que o lote pedido.
+                if len(itens) < lote:
                     break
                 time.sleep(0.4)
         except Exception as e:  # noqa: BLE001
@@ -430,6 +438,74 @@ def net_empregos() -> list[dict]:
         except Exception as e:  # noqa: BLE001
             _registrar_falha(f"net-empregos[{feed[-12:]}]", e)
     _registrar_ok("net-empregos", len(saida))
+    return saida
+
+
+def _campo_itjobs(descricao: str, rotulo: str) -> str:
+    """
+    Le um campo rotulado da descricao do ITJobs, que vem assim:
+
+        Funcao: X | Empresa: Y | Tipo: Z | Localidade: W | Modelo de trabalho: V
+
+    Devolve "" quando o campo nao existe ou vem como "n/d".
+    """
+    m = re.search(rotulo + r"\s*:\s*([^|]+?)(?:\s*\||$)", descricao, re.I)
+    if not m:
+        return ""
+    valor = m.group(1).strip()
+    return "" if valor.lower() in ("n/d", "n.d.", "-", "") else valor
+
+
+def itjobs_pt(termos: list[str]) -> list[dict]:
+    """
+    ITJobs.pt - portal portugues especializado em TI, com feed RSS por
+    pesquisa.
+
+    Entra porque Portugal dependia do Net-Empregos sozinho. Aqui a
+    descricao vem com campos rotulados (Empresa, Localidade, Modelo de
+    trabalho), entao da para preencher cidade e modelo de verdade, em vez
+    de jogar tudo em "Portugal (ver anuncio)".
+    """
+    saida: list[dict] = []
+    vistos: set[str] = set()
+    for termo in termos:
+        url = "https://feeds.itjobs.pt/feed/emprego?q=" + urllib.parse.quote(termo)
+        try:
+            for it in _rss(url):
+                chave = it["guid"] or it["link"]
+                if not chave or chave in vistos:
+                    continue
+                vistos.add(chave)
+
+                bruto = (it["description"] or "").replace("<br />", " | ").replace("<br>", " | ")
+                desc = _texto_limpo(bruto)
+                empresa = _campo_itjobs(desc, "Empresa")
+                cidade = _campo_itjobs(desc, "Localidade")
+                trabalho = _sem_acento(_campo_itjobs(desc, "Modelo de trabalho")).lower()
+                modelo = ("remoto" if "remot" in trabalho
+                          else "hibrido" if "hibrid" in trabalho
+                          else "presencial" if "presenc" in trabalho
+                          else _modelo_por_texto(it["title"] + " " + desc))
+
+                saida.append(
+                    _reg(
+                        fonte="itjobs-pt",
+                        id_externo=chave,
+                        titulo=it["title"],
+                        empresa=empresa,
+                        local_txt=(f"{cidade} - Portugal" if cidade else "Portugal (ver anuncio)"),
+                        cidade=cidade,
+                        pais="PT",
+                        modelo=modelo,
+                        publicada_em=_data_iso(it["pubDate"]),
+                        url=it["link"],
+                        descricao=desc,
+                    )
+                )
+            time.sleep(0.4)
+        except Exception as e:  # noqa: BLE001
+            _registrar_falha(f"itjobs-pt[{termo}]", e)
+    _registrar_ok("itjobs-pt", len(saida))
     return saida
 
 
@@ -642,6 +718,7 @@ def coletar_tudo(cfg: dict) -> list[dict]:
         vagas += google_news_vagas(consultas_locais)
     vagas += landing_jobs()
     vagas += net_empregos()
+    vagas += itjobs_pt(busca["termos_pt_portugal"])
     vagas += remotive(busca["termos_en"])
     vagas += remoteok()
     vagas += jobicy()
