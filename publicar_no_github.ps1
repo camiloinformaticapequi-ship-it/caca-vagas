@@ -139,8 +139,12 @@ Write-Host "   Arquivos que serao enviados:" -ForegroundColor White
 $naFila | ForEach-Object { Write-Host "     $_" }
 Write-Host ""
 
-git commit -m "Sistema de busca diaria de vagas de TI" | Out-Null
-Ok "Commit criado"
+if ($naFila) {
+    git commit -m "Sistema de busca diaria de vagas de TI" | Out-Null
+    Ok "Commit criado"
+} else {
+    Ok "Nada novo para registrar - o commit ja existia"
+}
 
 # ----------------------------------------------- 5. criar e enviar
 $visibilidade = if ($Publico) { "--public" } else { "--private" }
