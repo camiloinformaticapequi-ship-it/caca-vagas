@@ -165,6 +165,20 @@ def _modelo_por_texto(texto: str) -> str:
     return ""
 
 
+def _consertar_xml(texto: str) -> str:
+    """
+    Conserta XML mal formado que portais de emprego costumam publicar.
+
+    O feed do Net-Empregos traz "&" solto (em "Saude & Bem-estar", por
+    exemplo), o que derruba o parser inteiro e faz a fonte sumir do
+    relatorio sem aviso. Aqui o "&" que nao abre uma entidade valida vira
+    "&amp;", e caracteres de controle proibidos em XML sao removidos.
+    """
+    texto = re.sub(r"&(?!#?\w+;)", "&amp;", texto)
+    texto = re.sub(r"[\x00-\x08\x0b\x0c\x0e-\x1f]", "", texto)
+    return texto
+
+
 def _rss(url: str) -> list[dict]:
     """Le um feed RSS e devolve itens com title/link/description/pubDate."""
     dados = _buscar(url, aceitar="application/rss+xml, application/xml, text/xml, */*")
@@ -177,6 +191,7 @@ def _rss(url: str) -> list[dict]:
         texto = dados.decode("utf-8", "replace")
     # Reescreve a declaracao para evitar conflito com a string ja decodificada
     texto = re.sub(r'^\s*<\?xml[^>]*\?>', '<?xml version="1.0"?>', texto, count=1)
+    texto = _consertar_xml(texto)
 
     raiz = ET.fromstring(texto)
     itens = []
