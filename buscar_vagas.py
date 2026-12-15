@@ -1,0 +1,340 @@
+#!/usr/bin/env python3
+"""
+Busca diaria de vagas - ponto de entrada.
+
+Uso:
+    python buscar_vagas.py                 rodada normal
+    python buscar_vagas.py --abrir         abre o relatorio no navegador ao final
+    python buscar_vagas.py --sem-email     ignora o envio de e-mail desta vez
+    python buscar_vagas.py --so-novas      so mostra o que apareceu hoje
+    python buscar_vagas.py --historico     resumo do que ja foi encontrado
+
+So usa a biblioteca padrao do Python: roda sem instalar dependencias.
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import os
+import re
+import smtplib
+import sqlite3
+import sys
+import traceback
+import webbrowser
+from datetime import date, datetime
+from email.message import EmailMessage
+from pathlib import Path
+
+import cartas as mod_cartas
+import fontes
+import pontuacao
+import relatorio as mod_relatorio
+
+RAIZ = Path(__file__).resolve().parent
+DIR_DADOS = RAIZ / "dados"
+DIR_RELATORIOS = RAIZ / "relatorios"
+DIR_CARTAS = RAIZ / "cartas_geradas"
+DIR_LOGS = RAIZ / "logs"
+BANCO = DIR_DADOS / "vagas.db"
+
+try:
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    sys.stderr.reconfigure(encoding="utf-8", errors="replace")
+except (AttributeError, ValueError):
+    pass
+
+
+# ------------------------------------------------------------------- infra
+
+
+def log(msg: str) -> None:
+    carimbo = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    linha = f"[{carimbo}] {msg}"
+    print(linha, flush=True)
+    DIR_LOGS.mkdir(parents=True, exist_ok=True)
+    with open(DIR_LOGS / "execucao.log", "a", encoding="utf-8") as f:
+        f.write(linha + "\n")
+
+
+def preparar_pastas() -> None:
+    for d in (DIR_DADOS, DIR_RELATORIOS, DIR_CARTAS, DIR_LOGS):
+        d.mkdir(parents=True, exist_ok=True)
+
+
+def escrever_texto(destino: Path, conteudo: str) -> None:
+    """
+    Grava texto aguentando o limite de 260 caracteres de caminho do Windows.
+    O prefixo \\\\?\\ desliga esse limite quando o caminho e absoluto.
+    """
+    try:
+        destino.write_text(conteudo, encoding="utf-8")
+    except (OSError, FileNotFoundError):
+        if os.name == "nt":
+            longo = "\\\\?\\" + str(destino.resolve())
+            with open(longo, "w", encoding="utf-8") as f:
+                f.write(conteudo)
+        else:
+            raise
+
+
+def carregar_config() -> dict:
+    caminho = RAIZ / "config.json"
+    if not caminho.exists():
+        exemplo = RAIZ / "config.exemplo.json"
+        if exemplo.exists():
+            raise SystemExit(
+                "config.json nao encontrado.\n\n"
+                "Primeiro uso? Copie o modelo e preencha os seus dados:\n"
+                f"    copy \"{exemplo.name}\" \"config.json\"\n\n"
+                "Depois abra config.json e preencha nome, telefone, e-mail e LinkedIn."
+            )
+        raise SystemExit(f"config.json nao encontrado em {RAIZ}")
+    with open(caminho, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def chave_vaga(v: dict) -> str:
+    """Identidade estavel da vaga entre execucoes e entre fontes."""
+    base = pontuacao.sem_acento(
+        f"{v.get('empresa', '')}|{v.get('titulo', '')}|{v.get('cidade', '')}"
+    )
+    base = re.sub(r"[^a-z0-9|]+", "", base)
+    return hashlib.sha1(base.encode("utf-8")).hexdigest()[:16]
+
+
+# ------------------------------------------------------------------- banco
+
+
+def abrir_banco() -> sqlite3.Connection:
+    con = sqlite3.connect(BANCO)
+    con.execute(
+        """CREATE TABLE IF NOT EXISTS vagas(
+             chave TEXT PRIMARY KEY,
+             titulo TEXT, empresa TEXT, cidade TEXT, regiao TEXT,
+             modelo TEXT, fonte TEXT, url TEXT,
+             nota INTEGER, nivel TEXT,
+             publicada_em TEXT,
+             vista_primeiro TEXT, vista_ultimo TEXT,
+             vezes INTEGER DEFAULT 1,
+             status TEXT DEFAULT 'nova',
+             anotacao TEXT DEFAULT ''
+           )"""
+    )
+    con.execute(
+        """CREATE TABLE IF NOT EXISTS execucoes(
+             id INTEGER PRIMARY KEY AUTOINCREMENT,
+             quando TEXT, coletadas INTEGER, aprovadas INTEGER,
+             novas INTEGER, cartas INTEGER, erros TEXT
+           )"""
+    )
+    con.commit()
+    return con
+
+
+def registrar_vagas(con: sqlite3.Connection, vagas: list[dict]) -> set[str]:
+    """Grava/atualiza e devolve as chaves que nunca tinham aparecido."""
+    hoje = date.today().isoformat()
+    novas: set[str] = set()
+    for v in vagas:
+        chave = v["chave"]
+        linha = con.execute("SELECT vezes FROM vagas WHERE chave=?", (chave,)).fetchone()
+        if linha is None:
+            novas.add(chave)
+            con.execute(
+                """INSERT INTO vagas(chave,titulo,empresa,cidade,regiao,modelo,fonte,url,
+                                     nota,nivel,publicada_em,vista_primeiro,vista_ultimo,vezes)
+                   VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,1)""",
+                (
+                    chave, v.get("titulo"), v.get("empresa"), v.get("cidade"),
+                    v.get("regiao_codigo"), v.get("modelo"), v.get("fonte"), v.get("url"),
+                    v.get("nota"), v.get("nivel"), v.get("publicada_em"), hoje, hoje,
+                ),
+            )
+        else:
+            con.execute(
+                "UPDATE vagas SET vista_ultimo=?, vezes=vezes+1, nota=?, nivel=? WHERE chave=?",
+                (hoje, v.get("nota"), v.get("nivel"), chave),
+            )
+    con.commit()
+    return novas
+
+
+def resumo_historico(con: sqlite3.Connection) -> None:
+    total = con.execute("SELECT COUNT(*) FROM vagas").fetchone()[0]
+    print(f"\nVagas distintas ja encontradas: {total}\n")
+    print("Por regiao:")
+    for regiao, n in con.execute(
+        "SELECT regiao, COUNT(*) FROM vagas GROUP BY regiao ORDER BY COUNT(*) DESC"
+    ):
+        print(f"  {regiao or '-':<10} {n}")
+    print("\nMelhores notas ja vistas:")
+    for t, e, nota, url in con.execute(
+        "SELECT titulo, empresa, nota, url FROM vagas ORDER BY nota DESC LIMIT 15"
+    ):
+        print(f"  [{nota:>3}] {t} - {e}")
+        print(f"        {url}")
+    print("\nUltimas execucoes:")
+    for quando, col, apr, nov in con.execute(
+        "SELECT quando, coletadas, aprovadas, novas FROM execucoes ORDER BY id DESC LIMIT 10"
+    ):
+        print(f"  {quando}  coletadas={col:<5} aprovadas={apr:<4} novas={nov}")
+
+
+# ------------------------------------------------------------------ e-mail
+
+
+def enviar_email(cfg: dict, caminho_html: Path, vagas: list[dict], novas: int) -> None:
+    n = cfg["notificacao"]
+    if not n.get("ativo"):
+        return
+    if str(n.get("remetente", "")).upper().startswith("PREENCHER"):
+        log("E-mail ativo no config, mas remetente/senha nao preenchidos. Pulando envio.")
+        return
+
+    altas = [v for v in vagas if v["nivel"] == "Alta"]
+    linhas = "\n".join(
+        f"  [{v['nota']}] {v['titulo']} - {v.get('empresa') or 's/ empresa'}\n"
+        f"        {v['regiao_rotulo']}\n        {v['url']}"
+        for v in vagas[:20]
+    )
+    corpo = (
+        f"Busca de vagas de {date.today().strftime('%d/%m/%Y')}\n\n"
+        f"{len(vagas)} vagas aderentes | {novas} novas hoje | {len(altas)} de aderencia alta\n\n"
+        f"TOP 20:\n{linhas}\n\n"
+        f"Relatorio completo (abra no navegador):\n{caminho_html}\n"
+    )
+
+    msg = EmailMessage()
+    msg["Subject"] = (
+        f"[Vagas TI] {len(vagas)} vagas - {novas} novas - {len(altas)} alta aderencia"
+    )
+    msg["From"] = n["remetente"]
+    msg["To"] = n["destinatario"]
+    msg.set_content(corpo)
+    msg.add_attachment(
+        caminho_html.read_bytes(),
+        maintype="text",
+        subtype="html",
+        filename=caminho_html.name,
+    )
+
+    with smtplib.SMTP(n["smtp_host"], int(n["smtp_porta"]), timeout=60) as s:
+        s.starttls()
+        s.login(n["remetente"], n["senha_app"])
+        s.send_message(msg)
+    log(f"E-mail enviado para {n['destinatario']}")
+
+
+# ----------------------------------------------------------------- rodada
+
+
+def executar(args) -> int:
+    preparar_pastas()
+    cfg = carregar_config()
+    perfil = cfg["perfil"]
+
+    log("=" * 62)
+    log(f"Iniciando busca de vagas para {perfil['nome']}")
+
+    brutas = fontes.coletar_tudo(cfg)
+    log(f"Coletadas {len(brutas)} vagas brutas de {len(fontes.DIAGNOSTICO)} fontes")
+
+    unicas = pontuacao.remover_duplicadas(brutas)
+    log(f"{len(unicas)} vagas apos remover duplicadas")
+
+    aprovadas = pontuacao.filtrar_e_ordenar(unicas, cfg)
+    for v in aprovadas:
+        v["chave"] = chave_vaga(v)
+    log(f"{len(aprovadas)} vagas passaram no filtro de aderencia")
+
+    con = abrir_banco()
+    novas_ids = registrar_vagas(con, aprovadas)
+    log(f"{len(novas_ids)} vagas novas (nunca vistas antes)")
+
+    if args.so_novas:
+        aprovadas = [v for v in aprovadas if v["chave"] in novas_ids]
+        log(f"Modo --so-novas: mostrando {len(aprovadas)} vagas")
+
+    # ---- cartas de apresentacao
+    pacotes: dict[str, dict] = {}
+    if cfg["candidatura"]["gerar_cartas"]:
+        minimo = cfg["busca"]["nota_minima_para_carta"]
+        teto = cfg["candidatura"]["maximo_cartas_por_dia"]
+        candidatas = [v for v in aprovadas if v["nota"] >= minimo][:teto]
+        for v in candidatas:
+            try:
+                pacote = mod_cartas.montar_pacote(v, perfil)
+                pacotes[v["chave"]] = pacote
+                # prefixo curto evita que duas vagas parecidas gravem no mesmo arquivo
+                destino = DIR_CARTAS / f"{v['chave'][:6]}_{pacote['arquivo']}"
+                texto = pacote["carta"] + "\n\n" + "-" * 60 + "\nRESPOSTAS PRONTAS\n" + "-" * 60 + "\n"
+                texto += "\n".join(f"{p}:\n  {r}\n" for p, r in pacote["respostas"])
+                texto += f"\n{'-' * 60}\nLINK DA VAGA: {v['url']}\n"
+                escrever_texto(destino, texto)
+            except Exception as e:  # noqa: BLE001
+                log(f"Falha ao gerar carta de '{v['titulo']}': {e}")
+        log(f"{len(pacotes)} cartas de apresentacao geradas em cartas_geradas/")
+
+    # ---- relatorio
+    html = mod_relatorio.gerar_html(aprovadas, pacotes, fontes.DIAGNOSTICO, cfg, novas_ids)
+    nome = f"{date.today().isoformat()}.html"
+    caminho = DIR_RELATORIOS / nome
+    escrever_texto(caminho, html)
+    escrever_texto(DIR_RELATORIOS / "ultimo.html", html)
+    log(f"Relatorio salvo em relatorios/{nome}")
+
+    erros = [d for d in fontes.DIAGNOSTICO if d["status"] == "falha"]
+    con.execute(
+        "INSERT INTO execucoes(quando,coletadas,aprovadas,novas,cartas,erros) VALUES(?,?,?,?,?,?)",
+        (
+            datetime.now().isoformat(timespec="seconds"),
+            len(brutas), len(aprovadas), len(novas_ids), len(pacotes),
+            "; ".join(f"{d['fonte']}: {d['detalhe'][:80]}" for d in erros),
+        ),
+    )
+    con.commit()
+    con.close()
+
+    if erros:
+        log(f"Atencao: {len(erros)} fonte(s) falharam nesta rodada (detalhe no rodape do relatorio)")
+
+    if not args.sem_email:
+        try:
+            enviar_email(cfg, caminho, aprovadas, len(novas_ids))
+        except Exception as e:  # noqa: BLE001
+            log(f"Falha ao enviar e-mail: {type(e).__name__}: {e}")
+
+    if args.abrir or cfg["candidatura"].get("abrir_relatorio_ao_final"):
+        webbrowser.open(caminho.as_uri())
+
+    log(f"Concluido: {len(aprovadas)} vagas no relatorio, {len(novas_ids)} novas")
+    return 0
+
+
+def main() -> int:
+    p = argparse.ArgumentParser(description="Busca diaria de vagas de TI")
+    p.add_argument("--abrir", action="store_true", help="abre o relatorio ao final")
+    p.add_argument("--sem-email", action="store_true", help="nao envia e-mail nesta rodada")
+    p.add_argument("--so-novas", action="store_true", help="mostra apenas vagas novas de hoje")
+    p.add_argument("--historico", action="store_true", help="mostra o resumo do historico e sai")
+    args = p.parse_args()
+
+    preparar_pastas()
+    if args.historico:
+        con = abrir_banco()
+        resumo_historico(con)
+        con.close()
+        return 0
+
+    try:
+        return executar(args)
+    except Exception:  # noqa: BLE001
+        log("ERRO FATAL:\n" + traceback.format_exc())
+        return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

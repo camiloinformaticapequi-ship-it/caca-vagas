@@ -1,0 +1,176 @@
+{
+  "_comentario": "MODELO. Copie este arquivo para config.json e preencha com os seus dados. O config.json fica fora do Git (veja .gitignore) porque contem dados pessoais e senha de app.",
+
+  "perfil": {
+    "nome": "SEU NOME COMPLETO",
+    "titulo": "Técnico em Informática | Suporte Técnico em TI | Manutenção de Computadores",
+    "cidade_base": "SUA CIDADE",
+    "estado_base": "UF",
+    "pais_base": "BR",
+    "telefone": "(00) 00000-0000",
+    "email": "seu.email@exemplo.com",
+    "linkedin": "https://www.linkedin.com/in/seu-perfil",
+    "endereco": "opcional - só usado nas cartas",
+    "cnh": "B",
+    "anos_experiencia": 11,
+    "escolaridade": "Curso Técnico em Informática; Ensino Médio completo",
+    "ingles": "básico/intermediário",
+    "disponibilidade": "Imediata, horários flexíveis, presencial ou remoto",
+    "pretensao_salarial_brl": "a combinar (faixa de referência: R$ 2.200 a R$ 3.500)",
+    "pretensao_salarial_eur": "a combinar (faixa de referência: EUR 1.100 a EUR 1.600)",
+    "empregador_atual": "SEU EMPREGADOR ATUAL",
+    "ano_inicio": 2014,
+    "resumo": "Profissional de TI com mais de 11 anos de experiência em suporte técnico. Atuação em manutenção de computadores, instalação de sistemas operacionais, configuração de redes cabeadas e Wi-Fi, suporte a usuários e diagnóstico de problemas de hardware e software.",
+    "competencias": [
+      "Suporte técnico ao usuário",
+      "Manutenção e montagem de computadores",
+      "Diagnóstico de hardware e software",
+      "Instalação e configuração de Windows",
+      "Pacote Office",
+      "Redes TCP/IP e cabeadas",
+      "Configuração de roteadores Wi-Fi",
+      "Instalação e configuração de impressoras",
+      "Formatação de computadores",
+      "Atendimento ao público e didática"
+    ]
+  },
+
+  "busca": {
+    "termos_br": [
+      "suporte tecnico",
+      "tecnico de informatica",
+      "tecnico em informatica",
+      "analista de suporte",
+      "tecnico de suporte",
+      "help desk",
+      "service desk",
+      "suporte ao usuario",
+      "suporte de ti",
+      "tecnico de ti",
+      "manutencao de computadores",
+      "field service",
+      "tecnico de campo",
+      "assistente de ti",
+      "auxiliar de ti",
+      "infraestrutura de ti",
+      "monitoramento noc"
+    ],
+    "termos_en": [
+      "it support",
+      "technical support",
+      "help desk",
+      "service desk",
+      "desktop support",
+      "it technician",
+      "support specialist",
+      "tier 1 support"
+    ],
+    "termos_pt_portugal": [
+      "tecnico de informatica",
+      "suporte informatico",
+      "helpdesk",
+      "tecnico de suporte",
+      "suporte tecnico",
+      "tecnico helpdesk"
+    ],
+    "max_resultados_por_termo": 100,
+    "dias_maximos_publicacao": 45,
+    "nota_minima_para_relatorio": 40,
+    "nota_minima_para_carta": 60,
+    "incluir_fora_da_regiao": false,
+    "usar_agregador_noticias": false
+  },
+
+  "locais_prioritarios": {
+    "_comentario": "Cidades consideradas 'deslocamento viavel'. A primeira lista vale mais pontos.",
+    "regiao_alvo": [
+      "belo horizonte",
+      "contagem",
+      "betim"
+    ],
+    "regiao_vizinha": [
+      "pequi",
+      "para de minas",
+      "divinopolis",
+      "itauna",
+      "juatuba",
+      "mateus leme",
+      "igarape",
+      "sao joaquim de bicas",
+      "esmeraldas",
+      "ribeirao das neves",
+      "sete lagoas",
+      "nova serrana",
+      "santa luzia",
+      "vespasiano",
+      "nova lima",
+      "sabara",
+      "lagoa santa",
+      "pedro leopoldo",
+      "matozinhos",
+      "capim branco",
+      "maravilhas",
+      "papagaios",
+      "pitangui"
+    ],
+    "paises_extras": [
+      "portugal"
+    ],
+    "cidades_portugal": [
+      "lisboa",
+      "porto",
+      "braga",
+      "coimbra",
+      "aveiro",
+      "setubal",
+      "faro",
+      "leiria",
+      "viseu",
+      "guimaraes",
+      "matosinhos",
+      "vila nova de gaia",
+      "cascais",
+      "sintra",
+      "oeiras",
+      "amadora",
+      "funchal",
+      "evora"
+    ]
+  },
+
+  "pontuacao": {
+    "_comentario": "Pesos usados para calcular a nota de aderencia (0 a 100).",
+    "cargo_forte": 34,
+    "cargo_medio": 18,
+    "cargo_so_na_descricao": 10,
+    "competencia_cada": 4,
+    "competencia_teto": 24,
+    "remoto": 16,
+    "regiao_alvo": 16,
+    "regiao_vizinha": 9,
+    "portugal": 11,
+    "junior_ou_tecnico": 8,
+    "penalidade_senioridade_alta": -22,
+    "penalidade_area_errada": -45,
+    "penalidade_exige_superior": -6,
+    "penalidade_ingles_fluente": -9,
+    "penalidade_fora_de_alcance": -30
+  },
+
+  "notificacao": {
+    "_comentario": "Opcional. Use uma SENHA DE APP do Gmail, nunca a senha da conta. Deixe 'ativo': false para nao enviar nada.",
+    "ativo": false,
+    "smtp_host": "smtp.gmail.com",
+    "smtp_porta": 587,
+    "remetente": "seu.email@gmail.com",
+    "senha_app": "senha de app de 16 caracteres",
+    "destinatario": "seu.email@gmail.com"
+  },
+
+  "candidatura": {
+    "_comentario": "O sistema monta a fila e as cartas. O envio final e sempre seu - veja o README.",
+    "gerar_cartas": true,
+    "abrir_relatorio_ao_final": true,
+    "maximo_cartas_por_dia": 15
+  }
+}

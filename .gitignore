@@ -1,0 +1,41 @@
+# --------------------------------------------------------------------------
+# DADOS PESSOAIS - nunca vao para o GitHub
+# --------------------------------------------------------------------------
+# config.json tem nome, telefone, e-mail, LinkedIn e senha de app do Gmail.
+# O que vai versionado e o config.exemplo.json, sem dado nenhum.
+#
+# Se voce deixar o repositorio PRIVADO e quiser guardar o seu config junto,
+# apague a linha abaixo. Em repositorio publico, NUNCA faca isso.
+config.json
+
+# Cartas de candidatura: contem nome completo, telefone e e-mail
+cartas_geradas/
+
+# Relatorios gerados: contem o perfil e o historico de busca
+relatorios/
+
+# Banco de historico das vagas
+dados/
+
+# Logs de execucao
+logs/
+
+# --------------------------------------------------------------------------
+# Python
+# --------------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# --------------------------------------------------------------------------
+# Sistema operacional / editores
+# --------------------------------------------------------------------------
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/
+*.swp
