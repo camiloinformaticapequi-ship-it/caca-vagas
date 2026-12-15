@@ -293,6 +293,64 @@ indexado. Ficar um dia sem página é o lado seguro do erro.
 
 As cartas continuam no seu computador e na pasta do Drive.
 
+## Filtros do relatório
+
+No topo da página:
+
+| Filtro | O que faz |
+|---|---|
+| Campo de busca | procura no cargo, empresa, cidade, modelo e fonte |
+| Local | região (BH/Contagem/Betim, remoto, Portugal) ou cidade específica |
+| Cargo | suporte, service desk, field service, infraestrutura, técnico |
+| Salário | tanto faz, com salário informado, ou a partir de um valor |
+
+Os filtros se combinam: *Local = Belo Horizonte* + *Cargo = Service desk*
+mostra só o cruzamento dos dois. "Limpar filtros" volta ao começo.
+
+As opções de Local e Cargo são montadas a partir das vagas daquele dia,
+com a contagem ao lado. Não aparece opção sem vaga.
+
+### Sobre o filtro de salário
+
+**A maioria das vagas não publica salário.** Numa rodada real, 6 de 63
+(10%). Por isso a página diz isso em cima da lista: filtrar por valor
+esconde as outras 57, que podem ser as melhores.
+
+A leitura do salário é deliberadamente rigorosa. Um padrão ingênuo de
+`R$ ...` confunde salário com outra coisa — estes três casos são reais,
+colhidos numa rodada:
+
+```
+Vale Alimentação/Refeição: R$ 1.000,00     <- vale, não salário
+no valor de R$50,00 por dia útil            <- benefício diário
+nosso segundo aporte, de R$ 22,5 milhões    <- investimento na empresa
+```
+
+O extrator só aceita um valor quando há rótulo de salário perto
+(`Salário`, `Remuneração`, `CLT`, `faixa salarial`) e nenhuma palavra de
+benefício ao lado. Mostrar vale-refeição como salário seria pior do que
+não mostrar nada.
+
+## Buscar fora do horário
+
+A busca roda sozinha às 08:00. Para buscar na hora que quiser:
+
+```powershell
+cd "$env:USERPROFILE\Documents\caca-vagas"; .\criar_atalho.ps1
+```
+
+Isso cria **"Buscar vagas agora"** na Área de Trabalho. Clique duas vezes
+e o relatório abre sozinho ao terminar.
+
+### Por que esse botão não fica na página
+
+Uma página da web não consegue iniciar um programa no seu computador. O
+navegador bloqueia isso de propósito — se não bloqueasse, qualquer site
+que você abrisse poderia rodar coisas na sua máquina. Não é limitação
+deste projeto, é uma barreira de segurança do navegador.
+
+Por isso o botão mora na Área de Trabalho.
+
 ## Comandos
 
 ```powershell

@@ -9,6 +9,8 @@ from __future__ import annotations
 
 import html
 import json
+import re
+import unicodedata
 from datetime import datetime
 
 CSS = """
@@ -22,7 +24,14 @@ header .sub{opacity:.85;font-size:14px}
 .stat{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);border-radius:11px;padding:11px 16px;min-width:116px}
 .stat b{display:block;font-size:24px;line-height:1.15}
 .stat span{font-size:11.5px;text-transform:uppercase;letter-spacing:.6px;opacity:.9}
-.filtros{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.filtros{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;align-items:center}
+.filtros select,.filtros input[type=search]{font:inherit;font-size:13.5px;border:1px solid #c3cddd;background:#fff;color:#2b3a52;padding:8px 11px;border-radius:9px;max-width:260px}
+.filtros select:focus,.filtros input[type=search]:focus{outline:none;border-color:#1f6fb2;box-shadow:0 0 0 3px #1f6fb220}
+.filtros input[type=search]{min-width:200px;flex:1 1 200px}
+.filtros .limpar{border-style:dashed;color:#55637a}
+.contagem{font-size:13px;color:#55637a;margin:0 0 20px;min-height:18px}
+.contagem b{color:#143a6b}
+.tag.sal{background:#e8f6ec;border-color:#bfe3ca;color:#1d6b35;font-weight:600}
 .filtros button{font:inherit;font-size:13.5px;cursor:pointer;border:1px solid #c3cddd;background:#fff;color:#2b3a52;padding:8px 15px;border-radius:999px;transition:.15s}
 .filtros button:hover{border-color:#1f6fb2;color:#143a6b}
 .filtros button.on{background:#143a6b;border-color:#143a6b;color:#fff}
@@ -77,18 +86,67 @@ footer td{padding:3px 13px 3px 0}
 JS = """
 const cartas = __CARTAS__;
 const faltaDados = __FALTA__;
-function filtrar(f, botao){
-  document.querySelectorAll('.filtros button').forEach(b=>b.classList.remove('on'));
-  botao.classList.add('on');
+let rapido = 'todas';
+
+function val(id){ const e=document.getElementById(id); return e ? e.value : ''; }
+
+function aplicar(){
+  const txt   = val('f-texto').toLowerCase().trim();
+  const local = val('f-local');
+  const cargo = val('f-cargo');
+  const sal   = val('f-salario');
+  let visiveis = 0;
+
   document.querySelectorAll('.vaga').forEach(el=>{
-    el.style.display = (f==='todas' || (el.dataset.f||'').split(' ').includes(f)) ? '' : 'none';
+    const d = el.dataset;
+    let ok = true;
+    if(txt   && !(d.texto||'').includes(txt)) ok = false;
+    if(ok && local && !(d.local||'').split(' ').includes(local)) ok = false;
+    if(ok && cargo && d.cargo !== cargo) ok = false;
+    if(ok && sal){
+      const v = parseFloat(d.salario || '');
+      if(sal === 'tem'){ if(!(v > 0)) ok = false; }
+      else if(!(v >= parseFloat(sal))) ok = false;
+    }
+    if(ok && rapido === 'novas' && d.nova !== '1') ok = false;
+    if(ok && rapido === 'alta'  && d.nivel !== 'alta') ok = false;
+    el.style.display = ok ? '' : 'none';
+    if(ok) visiveis++;
   });
+
   document.querySelectorAll('h2.sec').forEach(h=>{
-    let n=h.nextElementSibling, vis=false;
-    while(n && n.classList.contains('vaga')){ if(n.style.display!=='none') vis=true; n=n.nextElementSibling; }
+    let n = h.nextElementSibling, vis = false;
+    while(n && n.classList.contains('vaga')){
+      if(n.style.display !== 'none') vis = true;
+      n = n.nextElementSibling;
+    }
     h.style.display = vis ? '' : 'none';
   });
+
+  const c = document.getElementById('contagem');
+  if(c){
+    const total = document.querySelectorAll('.vaga').length;
+    c.innerHTML = visiveis === total
+      ? 'Mostrando <b>' + total + '</b> vagas'
+      : 'Mostrando <b>' + visiveis + '</b> de ' + total + ' vagas';
+  }
 }
+
+function filtrar(f, botao){
+  rapido = f;
+  document.querySelectorAll('.filtros button.rap').forEach(b=>b.classList.remove('on'));
+  if(botao) botao.classList.add('on');
+  aplicar();
+}
+
+function limpar(){
+  ['f-texto','f-local','f-cargo','f-salario'].forEach(id=>{
+    const e = document.getElementById(id); if(e) e.value = '';
+  });
+  const primeiro = document.querySelector('.filtros button.rap');
+  filtrar('todas', primeiro);
+}
+
 function copiar(id){
   const t = cartas[id];
   if(!t) return;
@@ -97,11 +155,14 @@ function copiar(id){
       : 'Carta copiada - cole no formulario ou no e-mail'),
     ()=>aviso('Nao consegui copiar. Abra "Ver kit" e copie a mao.'));
 }
+
 function aviso(msg){
   const t=document.getElementById('toast');
   t.textContent=msg; t.classList.add('on');
   clearTimeout(window.__tt); window.__tt=setTimeout(()=>t.classList.remove('on'),2600);
 }
+
+document.addEventListener('DOMContentLoaded', aplicar);
 """
 
 RODAPE_REGIAO = {
@@ -127,6 +188,12 @@ SECOES = [
 
 def _e(s) -> str:
     return html.escape(str(s or ""))
+
+
+def _slug(s: str) -> str:
+    """'Belo Horizonte' -> 'belo-horizonte', para usar como valor de filtro."""
+    txt = unicodedata.normalize("NFKD", str(s or "")).encode("ascii", "ignore").decode()
+    return re.sub(r"[^a-z0-9]+", "-", txt.lower()).strip("-")
 
 
 def gerar_html(vagas: list[dict], pacotes: dict, diagnostico: list[dict], cfg: dict,
@@ -159,9 +226,21 @@ def gerar_html(vagas: list[dict], pacotes: dict, diagnostico: list[dict], cfg: d
             if pacote:
                 cartas_js[chave] = pacote["carta"]
 
-            filtros = ["todas", v["nivel"].lower(), codigo.lower()]
-            if chave in novas_ids:
-                filtros.append("novas")
+            locais = [codigo]
+            if (v.get("cidade") or "").strip():
+                locais.append("cid:" + _slug(v["cidade"]))
+            sal = v.get("salario") or None
+            busca = " ".join(str(x or "") for x in (
+                v.get("titulo"), v.get("empresa"), v.get("cidade"),
+                v.get("estado"), v.get("modelo"), v.get("fonte"))).lower()
+            atributos = (
+                f'data-local="{_e(" ".join(locais))}" '
+                f'data-cargo="{_e(v.get("cargo_cat") or "outros")}" '
+                f'data-salario="{sal["minimo"] if sal else ""}" '
+                f'data-nivel="{_e(v["nivel"].lower())}" '
+                f'data-nova="{"1" if chave in novas_ids else ""}" '
+                f'data-texto="{_e(busca)}"'
+            )
 
             classe_tag, rotulo_tag = RODAPE_REGIAO.get(codigo, ("", codigo))
             tags = [f'<span class="tag {classe_tag}">{_e(rotulo_tag)}</span>']
@@ -171,6 +250,8 @@ def gerar_html(vagas: list[dict], pacotes: dict, diagnostico: list[dict], cfg: d
                 tags.append('<span class="tag nova">Nova hoje</span>')
             if v.get("dias_publicada") is not None:
                 tags.append(f'<span class="tag">Publicada ha {v["dias_publicada"]}d</span>')
+            if sal:
+                tags.append(f'<span class="tag sal">{_e(sal["texto"])}</span>')
             tags.append(f'<span class="tag">Fonte: {_e(v["fonte"])}</span>')
 
             linhas = [f'<div class="linha ok">{_e(m)}</div>' for m in v["motivos"][:5]]
@@ -193,7 +274,7 @@ def gerar_html(vagas: list[dict], pacotes: dict, diagnostico: list[dict], cfg: d
             )
 
             partes.append(f"""
-<article class="vaga {v['nivel']}" data-f="{' '.join(filtros)}">
+<article class="vaga {v['nivel']}" {atributos}>
   <div class="topo">
     <div>
       <h3><a href="{_e(v['url'])}" target="_blank" rel="noopener">{_e(v['titulo'])}</a></h3>
@@ -238,6 +319,68 @@ def gerar_html(vagas: list[dict], pacotes: dict, diagnostico: list[dict], cfg: d
             + ". Enquanto isso, as cartas saem com esse texto no lugar dos seus dados.</div>"
         )
 
+    # ---- opcoes dos filtros, montadas a partir das vagas que existem hoje
+    def _conta(teste):
+        return sum(1 for v in vagas if teste(v))
+
+    op_local = ['<option value="">Qualquer local</option>']
+    for cod, rot in (("ALVO", "BH / Contagem / Betim"),
+                     ("VIZINHA", "Deslocamento viavel"),
+                     ("REMOTO", "Remoto"),
+                     ("PT", "Portugal"),
+                     ("GLOBAL", "Global"),
+                     ("BR_OUTRO", "Outras cidades do Brasil")):
+        n = _conta(lambda v, c=cod: v["regiao_codigo"] == c)
+        if n:
+            op_local.append(f'<option value="{cod}">{_e(rot)} ({n})</option>')
+    cidades = sorted({(v.get("cidade") or "").strip() for v in vagas if (v.get("cidade") or "").strip()})
+    if cidades:
+        op_local.append('<option disabled>\u2014 cidade \u2014</option>')
+        for c in cidades:
+            n = _conta(lambda v, cc=c: (v.get("cidade") or "").strip() == cc)
+            op_local.append(f'<option value="cid:{_e(_slug(c))}">{_e(c)} ({n})</option>')
+
+    cargos: dict[str, int] = {}
+    for v in vagas:
+        cargos[v.get("cargo_cat") or "outros"] = cargos.get(v.get("cargo_cat") or "outros", 0) + 1
+    rotulos = {v.get("cargo_cat") or "outros": v.get("cargo_rotulo") or "Outros" for v in vagas}
+    op_cargo = ['<option value="">Qualquer cargo</option>'] + [
+        f'<option value="{_e(c)}">{_e(rotulos.get(c, c))} ({n})</option>'
+        for c, n in sorted(cargos.items(), key=lambda x: -x[1])
+    ]
+
+    com_salario = _conta(lambda v: bool(v.get("salario")))
+    op_salario = [f'<option value="">Salario: tanto faz ({total})</option>']
+    if com_salario:
+        op_salario.append(f'<option value="tem">Com salario informado ({com_salario})</option>')
+        for piso in (2000, 3000, 4000, 5000):
+            n = _conta(lambda v, pp=piso: bool(v.get("salario")) and v["salario"]["minimo"] >= pp)
+            if n:
+                op_salario.append(f'<option value="{piso}">A partir de R$ {piso // 1000}.000 ({n})</option>')
+
+    nota_salario = ""
+    if total:
+        pct = round(100 * com_salario / total)
+        nota_salario = (f'Apenas {com_salario} de {total} vagas ({pct}%) publicam salario '
+                        f'\u2014 filtrar por valor esconde as demais.')
+
+    barra_filtros = (
+        '<div class="filtros">'
+        '<input type="search" id="f-texto" placeholder="Buscar por cargo, empresa ou cidade"'
+        ' oninput="aplicar()" autocomplete="off">'
+        f'<select id="f-local" onchange="aplicar()">{"".join(op_local)}</select>'
+        f'<select id="f-cargo" onchange="aplicar()">{"".join(op_cargo)}</select>'
+        f'<select id="f-salario" onchange="aplicar()">{"".join(op_salario)}</select>'
+        '</div>'
+        '<div class="filtros">'
+        f'<button class="rap on" onclick="filtrar(\'todas\',this)">Todas ({total})</button>'
+        f'<button class="rap" onclick="filtrar(\'novas\',this)">Novas hoje ({novas})</button>'
+        f'<button class="rap" onclick="filtrar(\'alta\',this)">Aderencia alta ({altas})</button>'
+        '<button class="limpar" onclick="limpar()">Limpar filtros</button>'
+        '</div>'
+        f'<p class="contagem" id="contagem">{_e(nota_salario)}</p>'
+    )
+
     js = JS.replace("__CARTAS__", json.dumps(cartas_js, ensure_ascii=False))
     js = js.replace("__FALTA__", "true" if pendencias else "false")
 
@@ -260,14 +403,7 @@ def gerar_html(vagas: list[dict], pacotes: dict, diagnostico: list[dict], cfg: d
   </div>
 </header>
 {aviso}
-<div class="filtros">
-  <button class="on" onclick="filtrar('todas',this)">Todas ({total})</button>
-  <button onclick="filtrar('novas',this)">Novas hoje ({novas})</button>
-  <button onclick="filtrar('alta',this)">Aderencia alta ({altas})</button>
-  <button onclick="filtrar('alvo',this)">BH/Contagem/Betim</button>
-  <button onclick="filtrar('remoto',this)">Remotas ({remotas})</button>
-  <button onclick="filtrar('pt',this)">Portugal ({portugal})</button>
-</div>
+{barra_filtros}
 {corpo}
 <footer>
   <b>Fontes consultadas nesta rodada</b>

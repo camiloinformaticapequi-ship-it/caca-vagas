@@ -34,6 +34,7 @@ import cartas as mod_cartas
 import fontes
 import pontuacao
 import relatorio as mod_relatorio
+import salario as mod_salario
 
 RAIZ = Path(__file__).resolve().parent
 DIR_DADOS = RAIZ / "dados"
@@ -420,6 +421,10 @@ def executar(args) -> int:
     aprovadas = pontuacao.filtrar_e_ordenar(unicas, cfg)
     for v in aprovadas:
         v["chave"] = chave_vaga(v)
+        v["salario"] = mod_salario.extrair(
+            (v.get("descricao") or "") + " " + (v.get("titulo") or ""))
+        v["cargo_cat"] = pontuacao.categoria_cargo(v.get("titulo") or "")
+        v["cargo_rotulo"] = pontuacao.ROTULO_CARGO.get(v["cargo_cat"], "Outros")
     log(f"{len(aprovadas)} vagas passaram no filtro de aderencia")
 
     con = abrir_banco()

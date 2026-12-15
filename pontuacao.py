@@ -465,3 +465,43 @@ def remover_duplicadas(vagas: list[dict]) -> list[dict]:
         vistas.add(chave)
         saida.append(v)
     return saida
+
+
+# ------------------------------------------------------- categoria de cargo
+
+CATEGORIAS_CARGO = [
+    ("campo",    r"field\s*service|t[eé]cnico\s+de\s+campo|campo|externo|"
+                 r"instala[cç][aã]o|visita\s+t[eé]cnica"),
+    ("infra",    r"infraestrutura|infra\b|redes?\b|network|noc\b|servidor|"
+                 r"cloud|datacenter|cabeamento"),
+    ("servicedesk", r"service\s*desk|help\s*desk|helpdesk|n1|n2|"
+                    r"central\s+de\s+atendimento"),
+    ("suporte",  r"suporte|support"),
+    ("tecnico",  r"t[eé]cnico\s+(em|de)\s+(inform[aá]tica|ti\b|computa)|"
+                 r"manuten[cç][aã]o|hardware"),
+    ("analista", r"analista|assistente|auxiliar"),
+]
+
+ROTULO_CARGO = {
+    "campo": "Field service / campo",
+    "infra": "Infraestrutura e redes",
+    "servicedesk": "Service desk / help desk",
+    "suporte": "Suporte tecnico",
+    "tecnico": "Tecnico de informatica",
+    "analista": "Analista / assistente",
+    "outros": "Outros",
+}
+
+
+def categoria_cargo(titulo: str) -> str:
+    """
+    Classifica a vaga numa familia de cargo, a partir do titulo.
+
+    A ordem importa: "Analista de Service Desk" deve cair em servicedesk,
+    nao em analista, porque e o service desk que descreve o trabalho.
+    """
+    t = sem_acento((titulo or "").lower())
+    for codigo, padrao in CATEGORIAS_CARGO:
+        if re.search(padrao, t):
+            return codigo
+    return "outros"
