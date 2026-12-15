@@ -19,6 +19,7 @@ import hashlib
 import json
 import os
 import re
+import shutil
 import smtplib
 import sqlite3
 import sys
@@ -228,6 +229,68 @@ def enviar_email(cfg: dict, caminho_html: Path, vagas: list[dict], novas: int) -
     log(f"E-mail enviado para {n['destinatario']}")
 
 
+def _copiar_arquivo(origem: Path, destino: Path) -> None:
+    """Copia aguentando o limite de 260 caracteres de caminho do Windows."""
+    try:
+        shutil.copyfile(origem, destino)
+    except OSError:
+        if os.name != "nt":
+            raise
+        shutil.copyfile("\\\\?\\" + str(origem.resolve()),
+                        "\\\\?\\" + str(destino.resolve()))
+
+
+def copiar_resultado(cfg: dict, relatorio_do_dia: Path) -> None:
+    """
+    Copia o resultado do dia para uma pasta fora do projeto - tipicamente
+    uma pasta do Google Drive, para abrir o relatorio no celular.
+
+    So o RESULTADO viaja. A pasta dados/ nunca e copiada de proposito: o
+    banco SQLite e reescrito a cada rodada, e sincronizacao em nuvem sobre
+    banco aberto gera "arquivo em conflito" e corrompe o historico de
+    vagas ja vistas - que e justamente o que impede o relatorio de repetir
+    as mesmas vagas todo dia.
+
+    Nada e apagado no destino: cartas de dias anteriores ficam onde estao,
+    porque podem ser de vagas para as quais voce ja se candidatou.
+    """
+    conf = cfg.get("copia_resultado") or {}
+    if not conf.get("ativa"):
+        return
+
+    bruto = (conf.get("pasta") or "").strip()
+    if not bruto:
+        log("copia_resultado ligada, mas 'pasta' esta vazia - nada copiado")
+        return
+
+    destino = Path(os.path.expandvars(bruto)).expanduser()
+    # Se nem a pasta acima existe, o Drive esta desconectado ou o caminho
+    # mudou. Nao e erro da rodada: a busca em si continua valendo.
+    if not destino.parent.exists():
+        log(f"Pasta de copia indisponivel ({destino.parent}) - copia adiada")
+        return
+
+    try:
+        pasta_relatorios = destino / "relatorios"
+        pasta_cartas = destino / "cartas"
+        pasta_relatorios.mkdir(parents=True, exist_ok=True)
+        pasta_cartas.mkdir(parents=True, exist_ok=True)
+
+        copiados = 0
+        # Nome fixo: e o arquivo que a pessoa abre todo dia.
+        _copiar_arquivo(relatorio_do_dia, destino / "RELATORIO-DE-HOJE.html")
+        _copiar_arquivo(relatorio_do_dia, pasta_relatorios / relatorio_do_dia.name)
+        copiados += 2
+
+        for carta in sorted(DIR_CARTAS.glob("*.txt")):
+            _copiar_arquivo(carta, pasta_cartas / carta.name)
+            copiados += 1
+
+        log(f"{copiados} arquivos copiados para {destino}")
+    except OSError as e:  # noqa: BLE001
+        log(f"Falha ao copiar para {destino}: {type(e).__name__}: {e}")
+
+
 # ----------------------------------------------------------------- rodada
 
 
@@ -300,6 +363,8 @@ def executar(args) -> int:
 
     if erros:
         log(f"Atencao: {len(erros)} fonte(s) falharam nesta rodada (detalhe no rodape do relatorio)")
+
+    copiar_resultado(cfg, caminho)
 
     if not args.sem_email:
         try:

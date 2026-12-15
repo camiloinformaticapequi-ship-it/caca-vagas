@@ -217,6 +217,43 @@ ligada).
 
 ---
 
+## Ler o relatório no celular (cópia para o Google Drive)
+
+O programa precisa rodar de um **disco local**. O Google Drive guarda
+arquivos, não executa programas, e o Agendador do Windows precisa de um
+caminho em disco.
+
+Mas o *resultado* pode viajar. Em `config.json`:
+
+```json
+"copia_resultado": {
+  "ativa": true,
+  "pasta": "G:/Meu Drive/caca-vagas"
+}
+```
+
+Depois de cada busca, vão para essa pasta:
+
+| Arquivo | O que é |
+|---|---|
+| `RELATORIO-DE-HOJE.html` | o relatório do dia, sempre com o mesmo nome |
+| `relatorios/AAAA-MM-DD.html` | o histórico, um por dia |
+| `cartas/` | as cartas de apresentação geradas |
+
+Assim o relatório abre no celular pelo app do Drive.
+
+**A pasta `dados/` nunca é copiada, de propósito.** Ali fica o banco SQLite
+que guarda quais vagas você já viu. Sincronização em nuvem sobre um banco
+que é reescrito todo dia gera "arquivo em conflito" e corrompe o histórico
+— e aí o relatório volta a mostrar as mesmas vagas repetidas. O banco fica
+no disco local.
+
+Nada é apagado no destino: cartas de dias anteriores permanecem, porque
+podem ser de vagas às quais você já se candidatou.
+
+Se a pasta não existir na hora da busca (Drive desconectado, pen drive
+removido), o programa anota no log e segue — a busca do dia não se perde.
+
 ## Comandos
 
 ```powershell
