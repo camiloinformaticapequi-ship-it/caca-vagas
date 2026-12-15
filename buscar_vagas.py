@@ -394,8 +394,25 @@ def enviar_pagina_ao_github(cfg) -> None:
 
         r = rodar("push", "origin", "HEAD")
         if r.returncode != 0:
-            log(f"Falha ao enviar a pagina ao GitHub: {(r.stderr or r.stdout).strip()[:200]}")
-            return
+            # O remoto andou (outro computador, ou voce mesmo). Rebaseia por
+            # cima e tenta de novo; sem isto a tarefa pararia de publicar em
+            # silencio a partir do primeiro desencontro.
+            rodar("fetch", "origin")
+            ramo = (rodar("rev-parse", "--abbrev-ref", "HEAD").stdout or "main").strip()
+            if rodar("rebase", f"origin/{ramo}").returncode != 0:
+                # ATENCAO: num rebase "ours" e o lado de destino (o remoto) e
+                # "theirs" e o commit sendo reaplicado - o inverso do merge.
+                # A pagina certa e a que acabou de ser gerada: --theirs.
+                rodar("checkout", "--theirs", "--", "docs/index.html")
+                rodar("add", "--", "docs")
+                if rodar("-c", "core.editor=true", "rebase", "--continue").returncode != 0:
+                    rodar("rebase", "--abort")
+                    log("Conflito ao publicar a pagina; envio adiado para a proxima rodada")
+                    return
+            r = rodar("push", "origin", "HEAD")
+            if r.returncode != 0:
+                log(f"Falha ao enviar a pagina ao GitHub: {(r.stderr or r.stdout).strip()[:200]}")
+                return
         log("Pagina publica atualizada no GitHub")
     except subprocess.SubprocessError as e:
         log(f"Falha ao enviar a pagina: {type(e).__name__}: {e}")
