@@ -13,7 +13,14 @@ header .sub{opacity:.85;font-size:14px}
 .stat{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);border-radius:11px;padding:11px 16px;min-width:116px}
 .stat b{display:block;font-size:24px;line-height:1.15}
 .stat span{font-size:11.5px;text-transform:uppercase;letter-spacing:.6px;opacity:.9}
-.filtros{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.filtros{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;align-items:center}
+.filtros select,.filtros input[type=search]{font:inherit;font-size:13.5px;border:1px solid #c3cddd;background:#fff;color:#2b3a52;padding:8px 11px;border-radius:9px;max-width:260px}
+.filtros select:focus,.filtros input[type=search]:focus{outline:none;border-color:#1f6fb2;box-shadow:0 0 0 3px #1f6fb220}
+.filtros input[type=search]{min-width:200px;flex:1 1 200px}
+.filtros .limpar{border-style:dashed;color:#55637a}
+.contagem{font-size:13px;color:#55637a;margin:0 0 20px;min-height:18px}
+.contagem b{color:#143a6b}
+.tag.sal{background:#e8f6ec;border-color:#bfe3ca;color:#1d6b35;font-weight:600}
 .filtros button{font:inherit;font-size:13.5px;cursor:pointer;border:1px solid #c3cddd;background:#fff;color:#2b3a52;padding:8px 15px;border-radius:999px;transition:.15s}
 .filtros button:hover{border-color:#1f6fb2;color:#143a6b}
 .filtros button.on{background:#143a6b;border-color:#143a6b;color:#fff}
@@ -66,7 +73,7 @@ footer td{padding:3px 13px 3px 0}
 </style></head><body><div class="wrap">
 <header>
   <h1>Vagas de TI &mdash; Camilo de Oliveira Filho</h1>
-  <div class="sub">Busca automatica de 15/12/2026 as 14:22 &middot;
+  <div class="sub">Busca automatica de 15/12/2026 as 14:36 &middot;
     Suporte tecnico &middot; BH/Contagem/Betim, remoto e Portugal</div>
   <div class="stats">
     <div class="stat"><b>63</b><span>Vagas</span></div>
@@ -78,16 +85,9 @@ footer td{padding:3px 13px 3px 0}
   </div>
 </header>
 
-<div class="filtros">
-  <button class="on" onclick="filtrar('todas',this)">Todas (63)</button>
-  <button onclick="filtrar('novas',this)">Novas hoje (0)</button>
-  <button onclick="filtrar('alta',this)">Aderencia alta (10)</button>
-  <button onclick="filtrar('alvo',this)">BH/Contagem/Betim</button>
-  <button onclick="filtrar('remoto',this)">Remotas (36)</button>
-  <button onclick="filtrar('pt',this)">Portugal (5)</button>
-</div>
+<div class="filtros"><input type="search" id="f-texto" placeholder="Buscar por cargo, empresa ou cidade" oninput="aplicar()" autocomplete="off"><select id="f-local" onchange="aplicar()"><option value="">Qualquer local</option><option value="ALVO">BH / Contagem / Betim (19)</option><option value="REMOTO">Remoto (36)</option><option value="PT">Portugal (5)</option><option value="GLOBAL">Global (3)</option><option disabled>— cidade —</option><option value="cid:belo-horizonte">Belo Horizonte (18)</option><option value="cid:contagem">Contagem (1)</option></select><select id="f-cargo" onchange="aplicar()"><option value="">Qualquer cargo</option><option value="suporte">Suporte tecnico (37)</option><option value="servicedesk">Service desk / help desk (7)</option><option value="campo">Field service / campo (7)</option><option value="tecnico">Tecnico de informatica (5)</option><option value="infra">Infraestrutura e redes (3)</option><option value="analista">Analista / assistente (2)</option><option value="outros">Outros (2)</option></select><select id="f-salario" onchange="aplicar()"><option value="">Salario: tanto faz (63)</option><option value="tem">Com salario informado (6)</option><option value="2000">A partir de R$ 2.000 (5)</option><option value="3000">A partir de R$ 3.000 (2)</option></select></div><div class="filtros"><button class="rap on" onclick="filtrar('todas',this)">Todas (63)</button><button class="rap" onclick="filtrar('novas',this)">Novas hoje (0)</button><button class="rap" onclick="filtrar('alta',this)">Aderencia alta (10)</button><button class="limpar" onclick="limpar()">Limpar filtros</button></div><p class="contagem" id="contagem">Apenas 6 de 63 vagas (10%) publicam salario — filtrar por valor esconde as demais.</p>
 <h2 class="sec">Regiao de BH, Contagem e Betim (19)</h2>
-<article class="vaga Alta" data-f="todas alta alvo">
+<article class="vaga Alta" data-local="ALVO cid:belo-horizonte" data-cargo="suporte" data-salario="2581.17" data-nivel="alta" data-nova="" data-texto="analista de suporte pleno - telecom mamtech tecnologia belo horizonte mg presencial gupy">
   <div class="topo">
     <div>
       <h3><a href="https://mamtech.gupy.io/job/eyJqb2JJZCI6MTMwMTYzNzUsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal" target="_blank" rel="noopener">Analista de Suporte Pleno - Telecom</a></h3>
@@ -96,7 +96,7 @@ footer td{padding:3px 13px 3px 0}
     </div>
     <div class="nota"><b>85</b><span>Alta</span></div>
   </div>
-  <div class="tags"><span class="tag reg">Regiao BH/Contagem/Betim</span><span class="tag">Presencial</span><span class="tag">Publicada ha 5d</span><span class="tag">Fonte: gupy</span></div>
+  <div class="tags"><span class="tag reg">Regiao BH/Contagem/Betim</span><span class="tag">Presencial</span><span class="tag">Publicada ha 5d</span><span class="tag sal">R$ 2.581</span><span class="tag">Fonte: gupy</span></div>
   <div class="linha ok">Cargo no titulo bate direto com o perfil de suporte tecnico</div><div class="linha ok">Competencias em comum: Pacote Office, Redes TCP/IP, Wi-Fi / roteadores, Hardware / manutenção, Chamados / ticket, Backup, Atendimento ao usuário</div><div class="linha ok">Fica na regiao de BH / Contagem / Betim</div><div class="linha ok">Nivel compativel (tecnico / junior / pleno)</div>
   <div class="acoes">
     <a class="prim" href="https://mamtech.gupy.io/job/eyJqb2JJZCI6MTMwMTYzNzUsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal" target="_blank" rel="noopener">Abrir e candidatar</a>
@@ -104,7 +104,7 @@ footer td{padding:3px 13px 3px 0}
   </div>
   
 </article>
-<article class="vaga Alta" data-f="todas alta alvo">
+<article class="vaga Alta" data-local="ALVO cid:belo-horizonte" data-cargo="suporte" data-salario="" data-nivel="alta" data-nova="" data-texto="técnico(a) de suporte de ti selpe gente &amp; gestão belo horizonte mg presencial gupy">
   <div class="topo">
     <div>
       <h3><a href="https://selpe.gupy.io/job/eyJqb2JJZCI6MTI5MjgyMzksInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal" target="_blank" rel="noopener">Técnico(a) de Suporte de TI</a></h3>
@@ -121,7 +121,7 @@ footer td{padding:3px 13px 3px 0}
   </div>
   
 </article>
-<article class="vaga Alta" data-f="todas alta alvo">
+<article class="vaga Alta" data-local="ALVO cid:belo-horizonte" data-cargo="analista" data-salario="" data-nivel="alta" data-nova="" data-texto="assistente de ti (via jap) motor group brasil belo horizonte mg presencial gupy">
   <div class="topo">
     <div>
       <h3><a href="https://motorgroupbrasil.gupy.io/job/eyJqb2JJZCI6MTI5Mjk5NDAsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal" target="_blank" rel="noopener">Assistente de TI (Via Jap)</a></h3>
@@ -138,7 +138,7 @@ footer td{padding:3px 13px 3px 0}
   </div>
   
 </article>
-<article class="vaga Alta" data-f="todas alta alvo">
+<article class="vaga Alta" data-local="ALVO cid:belo-horizonte" data-cargo="analista" data-salario="" data-nivel="alta" data-nova="" data-texto="assistente de ti - uniarnaldo funcionários (belo horizonte/mg) rede verbita de educação belo horizonte mg presencial gupy">
   <div class="topo">
     <div>
       <h3><a href="https://redeverbita.gupy.io/job/eyJqb2JJZCI6MTI4ODE5OTgsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal" target="_blank" rel="noopener">Assistente de TI - UniArnaldo Funcionários (Belo Horizonte/MG)</a></h3>
@@ -155,7 +155,7 @@ footer td{padding:3px 13px 3px 0}
   </div>
   
 </article>
-<article class="vaga Alta" data-f="todas alta alvo">
+<article class="vaga Alta" data-local="ALVO cid:contagem" data-cargo="campo" data-salario="" data-nivel="alta" data-nova="" data-texto="22702-analista field service hitss brasil contagem mg presencial gupy">
   <div class="topo">
     <div>
       <h3><a href="https://globalhitss.gupy.io/job/eyJqb2JJZCI6MTI4OTI3NTMsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal" target="_blank" rel="noopener">22702-Analista Field Service</a></h3>
@@ -172,7 +172,7 @@ footer td{padding:3px 13px 3px 0}
   </div>
   
 </article>
-<article class="vaga Alta" data-f="todas alta alvo">
+<article class="vaga Alta" data-local="ALVO cid:belo-horizonte" data-cargo="campo" data-salario="" data-nivel="alta" data-nova="" data-texto="tecnico de campo - externo (minas gerais) wyntech belo horizonte mg presencial gupy">
   <div class="topo">
     <div>
       <h3><a href="https://wyntech.gupy.io/job/eyJqb2JJZCI6MTMwMTU5MjksInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal" target="_blank" rel="noopener">TECNICO DE CAMPO - EXTERNO (MINAS GERAIS)</a></h3>
@@ -189,7 +189,7 @@ footer td{padding:3px 13px 3px 0}
   </div>
   
 </article>
-<article class="vaga Alta" data-f="todas alta alvo">
+<article class="vaga Alta" data-local="ALVO cid:belo-horizonte" data-cargo="suporte" data-salario="" data-nivel="alta" data-nova="" data-texto="analista de suporte - customer success junior venha ser #sanguelaranja 🧡🚀 belo horizonte mg hibrido gupy">
   <div class="topo">
     <div>
       <h3><a href="https://fcamara.gupy.io/job/eyJqb2JJZCI6MTI5MzcyOTYsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal" target="_blank" rel="noopener">Analista de Suporte - Customer Success Junior</a></h3>
@@ -206,7 +206,7 @@ footer td{padding:3px 13px 3px 0}
   </div>
   
 </article>
-<article class="vaga Alta" data-f="todas alta alvo">
+<article class="vaga Alta" data-local="ALVO cid:belo-horizonte" data-cargo="servicedesk" data-salario="" data-nivel="alta" data-nova="" data-texto="help desk (presencial/bh) somos bhs 💚 belo horizonte mg presencial gupy">
   <div class="topo">
     <div>
       <h3><a href="https://bhs.gupy.io/job/eyJqb2JJZCI6MTI4OTUwMzUsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal" target="_blank" rel="noopener">Help Desk (Presencial/BH)</a></h3>
@@ -223,7 +223,7 @@ footer td{padding:3px 13px 3px 0}
   </div>
   
 </article>
-<article class="vaga Media" data-f="todas media alvo">
+<article class="vaga Media" data-local="ALVO cid:belo-horizonte" data-cargo="campo" data-salario="1848.0" data-nivel="media" data-nova="" data-texto="[field service] auxiliar técnico trainee valenet carreiras belo horizonte mg presencial gupy">
   <div class="topo">
     <div>
       <h3><a href="https://valenetcarreiras.gupy.io/job/eyJqb2JJZCI6MTI5NzQ1NDUsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal" target="_blank" rel="noopener">[Field Service] Auxiliar Técnico Trainee</a></h3>
@@ -232,7 +232,7 @@ footer td{padding:3px 13px 3px 0}
     </div>
     <div class="nota"><b>69</b><span>Media</span></div>
   </div>
-  <div class="tags"><span class="tag reg">Regiao BH/Contagem/Betim</span><span class="tag">Presencial</span><span class="tag">Publicada ha 13d</span><span class="tag">Fonte: gupy</span></div>
+  <div class="tags"><span class="tag reg">Regiao BH/Contagem/Betim</span><span class="tag">Presencial</span><span class="tag">Publicada ha 13d</span><span class="tag sal">R$ 1.848 a R$ 2.402</span><span class="tag">Fonte: gupy</span></div>
   <div class="linha ok">Cargo no titulo bate direto com o perfil de suporte tecnico</div><div class="linha ok">Competencias em comum: Hardware / manutenção, Atendimento ao usuário</div><div class="linha ok">Fica na regiao de BH / Contagem / Betim</div><div class="linha ok">Nivel compativel (tecnico / junior / pleno)</div><div class="linha ok">Pede CNH - voce tem categoria B</div><div class="linha al">Vaga sinalizada para PcD - confira se e exclusiva</div>
   <div class="acoes">
     <a class="prim" href="https://valenetcarreiras.gupy.io/job/eyJqb2JJZCI6MTI5NzQ1NDUsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal" target="_blank" rel="noopener">Abrir e candidatar</a>
@@ -240,7 +240,7 @@ footer td{padding:3px 13px 3px 0}
   </div>
   
 </article>
-<article class="vaga Media" data-f="todas media alvo">
+<article class="vaga Media" data-local="ALVO cid:belo-horizonte" data-cargo="suporte" data-salario="" data-nivel="media" data-nova="" data-texto="analista de suporte pleno (presencial/bh) somos bhs 💚 belo horizonte mg presencial gupy">
   <div class="topo">
     <div>
       <h3><a href="https://bhs.gupy.io/job/eyJqb2JJZCI6MTI5NzkwNDAsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal" target="_blank" rel="noopener">Analista de Suporte Pleno (Presencial/BH)</a></h3>
@@ -257,7 +257,7 @@ footer td{padding:3px 13px 3px 0}
   </div>
   
 </article>
-<article class="vaga Media" data-f="todas media alvo">
+<article class="vaga Media" data-local="ALVO cid:belo-horizonte" data-cargo="suporte" data-salario="" data-nivel="media" data-nova="" data-texto="operador(a) de logística e suporte técnico msa consultoria em rh belo horizonte mg presencial gupy">
   <div class="topo">
     <div>
       <h3><a href="https://msaconsultoria.gupy.io/job/eyJqb2JJZCI6MTMwMDQ1MjEsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal" target="_blank" rel="noopener">Operador(a) de Logística e Suporte Técnico</a></h3>
@@ -274,7 +274,7 @@ footer td{padding:3px 13px 3px 0}
   </div>
   
 </article>
-<article class="vaga Media" data-f="todas media alvo">
+<article class="vaga Media" data-local="ALVO cid:belo-horizonte" data-cargo="tecnico" data-salario="" data-nivel="media" data-nova="" data-texto="técnico de informática i  pampulha iate clube belo horizonte mg presencial gupy">
   <div class="topo">
     <div>
       <h3><a href="https://pic.gupy.io/job/eyJqb2JJZCI6MTI4NDgwMzEsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal" target="_blank" rel="noopener">Técnico de Informática I </a></h3>
@@ -291,7 +291,7 @@ footer td{padding:3px 13px 3px 0}
   </div>
   
 </article>
-<article class="vaga Media" data-f="todas media alvo">
+<article class="vaga Media" data-local="ALVO cid:belo-horizonte" data-cargo="suporte" data-salario="" data-nivel="media" data-nova="" data-texto="estagiario - centro de sustentacao e suporte tecnico de sistemas grupo orizonti belo horizonte mg presencial gupy">
   <div class="topo">
     <div>
       <h3><a href="https://grupoorizonti.gupy.io/job/eyJqb2JJZCI6MTI5NDM4MjksInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal" target="_blank" rel="noopener">ESTAGIARIO - CENTRO DE SUSTENTACAO E SUPORTE TECNICO DE SISTEMAS</a></h3>
@@ -308,7 +308,7 @@ footer td{padding:3px 13px 3px 0}
   </div>
   
 </article>
-<article class="vaga Media" data-f="todas media alvo">
+<article class="vaga Media" data-local="ALVO cid:belo-horizonte" data-cargo="campo" data-salario="2310.0" data-nivel="media" data-nova="" data-texto="[field service] instalador reparador de serviços de telecom valenet carreiras belo horizonte mg presencial gupy">
   <div class="topo">
     <div>
       <h3><a href="https://valenetcarreiras.gupy.io/job/eyJqb2JJZCI6MTI3NDE3MDAsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal" target="_blank" rel="noopener">[Field Service] Instalador Reparador de Serviços de Telecom</a></h3>
@@ -317,7 +317,7 @@ footer td{padding:3px 13px 3px 0}
     </div>
     <div class="nota"><b>56</b><span>Media</span></div>
   </div>
-  <div class="tags"><span class="tag reg">Regiao BH/Contagem/Betim</span><span class="tag">Presencial</span><span class="tag">Publicada ha 4d</span><span class="tag">Fonte: gupy</span></div>
+  <div class="tags"><span class="tag reg">Regiao BH/Contagem/Betim</span><span class="tag">Presencial</span><span class="tag">Publicada ha 4d</span><span class="tag sal">R$ 2.310</span><span class="tag">Fonte: gupy</span></div>
   <div class="linha ok">Cargo no titulo bate direto com o perfil de suporte tecnico</div><div class="linha ok">Fica na regiao de BH / Contagem / Betim</div><div class="linha ok">Pede CNH - voce tem categoria B</div><div class="linha al">Vaga sinalizada para PcD - confira se e exclusiva</div>
   <div class="acoes">
     <a class="prim" href="https://valenetcarreiras.gupy.io/job/eyJqb2JJZCI6MTI3NDE3MDAsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal" target="_blank" rel="noopener">Abrir e candidatar</a>
@@ -325,7 +325,7 @@ footer td{padding:3px 13px 3px 0}
   </div>
   
 </article>
-<article class="vaga Media" data-f="todas media alvo">
+<article class="vaga Media" data-local="ALVO cid:belo-horizonte" data-cargo="suporte" data-salario="" data-nivel="media" data-nova="" data-texto="analista suporte junior  stefanini group belo horizonte mg presencial gupy">
   <div class="topo">
     <div>
       <h3><a href="https://stefanini.gupy.io/job/eyJqb2JJZCI6MTI5OTY3NDgsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal" target="_blank" rel="noopener">Analista Suporte Junior </a></h3>
@@ -342,7 +342,7 @@ footer td{padding:3px 13px 3px 0}
   </div>
   
 </article>
-<article class="vaga Media" data-f="todas media alvo">
+<article class="vaga Media" data-local="ALVO cid:belo-horizonte" data-cargo="suporte" data-salario="" data-nivel="media" data-nova="" data-texto="analista de suporte – belo horizonte/mg skill consultoria empresarial belo horizonte mg hibrido gupy">
   <div class="topo">
     <div>
       <h3><a href="https://skillconsultoria.gupy.io/job/eyJqb2JJZCI6MTI5ODI4MzgsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal" target="_blank" rel="noopener">Analista de Suporte – Belo Horizonte/MG</a></h3>
@@ -359,7 +359,7 @@ footer td{padding:3px 13px 3px 0}
   </div>
   
 </article>
-<article class="vaga Media" data-f="todas media alvo">
+<article class="vaga Media" data-local="ALVO cid:belo-horizonte" data-cargo="tecnico" data-salario="" data-nivel="media" data-nova="" data-texto="técnico de manutenção (ti) p/c9- tjmg - bh ou governador valadares wyntech belo horizonte mg presencial gupy">
   <div class="topo">
     <div>
       <h3><a href="https://wyntech.gupy.io/job/eyJqb2JJZCI6MTI5MTU0MzcsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal" target="_blank" rel="noopener">TÉCNICO DE MANUTENÇÃO (TI) P/C9- TJMG - BH ou Governador Valadares</a></h3>
@@ -376,7 +376,7 @@ footer td{padding:3px 13px 3px 0}
   </div>
   
 </article>
-<article class="vaga Media" data-f="todas media alvo">
+<article class="vaga Media" data-local="ALVO cid:belo-horizonte" data-cargo="tecnico" data-salario="" data-nivel="media" data-nova="" data-texto="técnico de manutenção (ti) p/c9- tjmg - governador valadares wyntech belo horizonte mg presencial gupy">
   <div class="topo">
     <div>
       <h3><a href="https://wyntech.gupy.io/job/eyJqb2JJZCI6MTI5NzMwMDksInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal" target="_blank" rel="noopener">TÉCNICO DE MANUTENÇÃO (TI) P/C9- TJMG - Governador Valadares</a></h3>
@@ -393,7 +393,7 @@ footer td{padding:3px 13px 3px 0}
   </div>
   
 </article>
-<article class="vaga Baixa" data-f="todas baixa alvo">
+<article class="vaga Baixa" data-local="ALVO cid:belo-horizonte" data-cargo="suporte" data-salario="" data-nivel="baixa" data-nova="" data-texto="analista de suporte sr  stefanini group belo horizonte mg presencial gupy">
   <div class="topo">
     <div>
       <h3><a href="https://stefanini.gupy.io/job/eyJqb2JJZCI6MTI5NTYwMjEsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal" target="_blank" rel="noopener">ANALISTA DE SUPORTE SR </a></h3>
@@ -410,7 +410,7 @@ footer td{padding:3px 13px 3px 0}
   </div>
   
 </article><h2 class="sec">Vagas remotas (36)</h2>
-<article class="vaga Alta" data-f="todas alta remoto">
+<article class="vaga Alta" data-local="REMOTO" data-cargo="servicedesk" data-salario="" data-nivel="alta" data-nova="" data-texto="service desk analyst, i netrix global   remoto weworkremotely">
   <div class="topo">
     <div>
       <h3><a href="https://weworkremotely.com/remote-jobs/netrix-global-service-desk-analyst-i?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=remote-customer-support-jobs" target="_blank" rel="noopener">Service Desk Analyst, I</a></h3>
@@ -427,7 +427,7 @@ footer td{padding:3px 13px 3px 0}
   </div>
   
 </article>
-<article class="vaga Alta" data-f="todas alta remoto">
+<article class="vaga Alta" data-local="REMOTO" data-cargo="servicedesk" data-salario="" data-nivel="alta" data-nova="" data-texto="analista de service desk stefanini group   remoto gupy">
   <div class="topo">
     <div>
       <h3><a href="https://stefanini.gupy.io/job/eyJqb2JJZCI6MTI5ODAyNzMsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal" target="_blank" rel="noopener">Analista de Service Desk</a></h3>
@@ -444,7 +444,7 @@ footer td{padding:3px 13px 3px 0}
   </div>
   
 </article>
-<article class="vaga Media" data-f="todas media remoto">
+<article class="vaga Media" data-local="REMOTO" data-cargo="suporte" data-salario="2300.0" data-nivel="media" data-nova="" data-texto="analista de suporte jr nola   remoto gupy">
   <div class="topo">
     <div>
       <h3><a href="https://nola.gupy.io/job/eyJqb2JJZCI6MTMwMTYyODAsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal" target="_blank" rel="noopener">Analista de Suporte Jr</a></h3>
@@ -453,7 +453,7 @@ footer td{padding:3px 13px 3px 0}
     </div>
     <div class="nota"><b>69</b><span>Media</span></div>
   </div>
-  <div class="tags"><span class="tag rem">Remoto</span><span class="tag">Remoto</span><span class="tag">Publicada ha 5d</span><span class="tag">Fonte: gupy</span></div>
+  <div class="tags"><span class="tag rem">Remoto</span><span class="tag">Remoto</span><span class="tag">Publicada ha 5d</span><span class="tag sal">R$ 2.300</span><span class="tag">Fonte: gupy</span></div>
   <div class="linha ok">Cargo no titulo bate direto com o perfil de suporte tecnico</div><div class="linha ok">Competencias em comum: Chamados / ticket, Atendimento ao usuário</div><div class="linha ok">Vaga remota (sua preferencia)</div><div class="linha ok">Nivel compativel (tecnico / junior / pleno)</div>
   <div class="acoes">
     <a class="prim" href="https://nola.gupy.io/job/eyJqb2JJZCI6MTMwMTYyODAsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal" target="_blank" rel="noopener">Abrir e candidatar</a>
@@ -461,7 +461,7 @@ footer td{padding:3px 13px 3px 0}
   </div>
   
 </article>
-<article class="vaga Media" data-f="todas media remoto">
+<article class="vaga Media" data-local="REMOTO" data-cargo="servicedesk" data-salario="" data-nivel="media" data-nova="" data-texto="help desk technician (tier 3) chenega advanced solutions and intelligence services, llc   remoto weworkremotely">
   <div class="topo">
     <div>
       <h3><a href="https://weworkremotely.com/remote-jobs/chenega-advanced-solutions-and-intelligence-services-llc-help-desk-technician-tier-3?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=remote-customer-support-jobs" target="_blank" rel="noopener">Help Desk Technician (Tier 3)</a></h3>
@@ -478,7 +478,7 @@ footer td{padding:3px 13px 3px 0}
   </div>
   
 </article>
-<article class="vaga Media" data-f="todas media remoto">
+<article class="vaga Media" data-local="REMOTO" data-cargo="suporte" data-salario="" data-nivel="media" data-nova="" data-texto="technical support engineer - apac ashby   remoto jobicy">
   <div class="topo">
     <div>
       <h3><a href="https://jobicy.com/jobs/168862-technical-support-engineer-apac-2" target="_blank" rel="noopener">Technical Support Engineer - APAC</a></h3>
@@ -495,7 +495,7 @@ footer td{padding:3px 13px 3px 0}
   </div>
   
 </article>
-<article class="vaga Media" data-f="todas media remoto">
+<article class="vaga Media" data-local="REMOTO" data-cargo="servicedesk" data-salario="" data-nivel="media" data-nova="" data-texto="analista suporte bilingue jr n1 administrador de redes   remoto gupy">
   <div class="topo">
     <div>
       <h3><a href="https://vagasstefanini.gupy.io/job/eyJqb2JJZCI6MTI5NDAxMjQsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal" target="_blank" rel="noopener">ANALISTA SUPORTE BILINGUE JR N1</a></h3>
@@ -512,7 +512,7 @@ footer td{padding:3px 13px 3px 0}
   </div>
   
 </article>
-<article class="vaga Media" data-f="todas media remoto">
+<article class="vaga Media" data-local="REMOTO" data-cargo="infra" data-salario="" data-nivel="media" data-nova="" data-texto="analista de suporte noc - 12x36 vagas estratégicas   remoto gupy">
   <div class="topo">
     <div>
       <h3><a href="https://hunting.gupy.io/job/eyJqb2JJZCI6MTMwMTA0MTIsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal" target="_blank" rel="noopener">Analista de Suporte NOC - 12x36</a></h3>
@@ -529,7 +529,7 @@ footer td{padding:3px 13px 3px 0}
   </div>
   
 </article>
-<article class="vaga Media" data-f="todas media remoto">
+<article class="vaga Media" data-local="REMOTO" data-cargo="suporte" data-salario="" data-nivel="media" data-nova="" data-texto="technical support engineer netgear   remoto jobicy">
   <div class="topo">
     <div>
       <h3><a href="https://jobicy.com/jobs/168516-technical-support-engineer-12" target="_blank" rel="noopener">Technical Support Engineer</a></h3>
@@ -546,7 +546,7 @@ footer td{padding:3px 13px 3px 0}
   </div>
   
 </article>
-<article class="vaga Media" data-f="todas media remoto">
+<article class="vaga Media" data-local="REMOTO" data-cargo="suporte" data-salario="3431.41" data-nivel="media" data-nova="" data-texto="técnico de suporte sistema domínio jdrel   remoto gupy">
   <div class="topo">
     <div>
       <h3><a href="https://jdrel.gupy.io/job/eyJqb2JJZCI6MTI5MzY1MDcsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal" target="_blank" rel="noopener">Técnico de Suporte Sistema Domínio</a></h3>
@@ -555,7 +555,7 @@ footer td{padding:3px 13px 3px 0}
     </div>
     <div class="nota"><b>62</b><span>Media</span></div>
   </div>
-  <div class="tags"><span class="tag rem">Remoto</span><span class="tag">Remoto</span><span class="tag">Publicada ha 21d</span><span class="tag">Fonte: gupy</span></div>
+  <div class="tags"><span class="tag rem">Remoto</span><span class="tag">Remoto</span><span class="tag">Publicada ha 21d</span><span class="tag sal">R$ 3.431</span><span class="tag">Fonte: gupy</span></div>
   <div class="linha ok">Cargo no titulo bate direto com o perfil de suporte tecnico</div><div class="linha ok">Competencias em comum: Atendimento ao usuário</div><div class="linha ok">Vaga remota (sua preferencia)</div><div class="linha ok">Nivel compativel (tecnico / junior / pleno)</div>
   <div class="acoes">
     <a class="prim" href="https://jdrel.gupy.io/job/eyJqb2JJZCI6MTI5MzY1MDcsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal" target="_blank" rel="noopener">Abrir e candidatar</a>
@@ -563,7 +563,7 @@ footer td{padding:3px 13px 3px 0}
   </div>
   
 </article>
-<article class="vaga Media" data-f="todas media remoto">
+<article class="vaga Media" data-local="REMOTO" data-cargo="suporte" data-salario="" data-nivel="media" data-nova="" data-texto="technical support engineer beyondtrust   remoto weworkremotely">
   <div class="topo">
     <div>
       <h3><a href="https://weworkremotely.com/remote-jobs/beyondtrust-technical-support-engineer?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=remote-customer-support-jobs" target="_blank" rel="noopener">Technical Support Engineer</a></h3>
@@ -580,7 +580,7 @@ footer td{padding:3px 13px 3px 0}
   </div>
   
 </article>
-<article class="vaga Media" data-f="todas media remoto">
+<article class="vaga Media" data-local="REMOTO" data-cargo="suporte" data-salario="" data-nivel="media" data-nova="" data-texto="technical support engineer (laravel/php) fansapi   remoto weworkremotely">
   <div class="topo">
     <div>
       <h3><a href="https://weworkremotely.com/remote-jobs/fansapi-technical-support-engineer-laravel-php?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=remote-customer-support-jobs" target="_blank" rel="noopener">Technical Support Engineer (Laravel/PHP)</a></h3>
@@ -597,7 +597,7 @@ footer td{padding:3px 13px 3px 0}
   </div>
   
 </article>
-<article class="vaga Media" data-f="todas media remoto">
+<article class="vaga Media" data-local="REMOTO" data-cargo="suporte" data-salario="" data-nivel="media" data-nova="" data-texto="technical support engineer, singapore customer.io   remoto jobicy">
   <div class="topo">
     <div>
       <h3><a href="https://jobicy.com/jobs/168906-technical-support-engineer-singapore" target="_blank" rel="noopener">Technical Support Engineer, Singapore</a></h3>
@@ -614,7 +614,7 @@ footer td{padding:3px 13px 3px 0}
   </div>
   
 </article>
-<article class="vaga Media" data-f="todas media remoto">
+<article class="vaga Media" data-local="REMOTO" data-cargo="suporte" data-salario="" data-nivel="media" data-nova="" data-texto="technical support engineer 2 twilio   remoto jobicy">
   <div class="topo">
     <div>
       <h3><a href="https://jobicy.com/jobs/168831-technical-support-engineer-2-4" target="_blank" rel="noopener">Technical Support engineer 2</a></h3>
@@ -631,7 +631,7 @@ footer td{padding:3px 13px 3px 0}
   </div>
   
 </article>
-<article class="vaga Media" data-f="todas media remoto">
+<article class="vaga Media" data-local="REMOTO" data-cargo="suporte" data-salario="3622.0" data-nivel="media" data-nova="" data-texto="analista de suporte gaudium   remoto gupy">
   <div class="topo">
     <div>
       <h3><a href="https://gaudium.gupy.io/job/eyJqb2JJZCI6MTMwMjE2OTUsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal" target="_blank" rel="noopener">Analista de Suporte</a></h3>
@@ -640,7 +640,7 @@ footer td{padding:3px 13px 3px 0}
     </div>
     <div class="nota"><b>57</b><span>Media</span></div>
   </div>
-  <div class="tags"><span class="tag rem">Remoto</span><span class="tag">Remoto</span><span class="tag">Publicada ha 4d</span><span class="tag">Fonte: gupy</span></div>
+  <div class="tags"><span class="tag rem">Remoto</span><span class="tag">Remoto</span><span class="tag">Publicada ha 4d</span><span class="tag sal">R$ 3.622 a R$ 4.128</span><span class="tag">Fonte: gupy</span></div>
   <div class="linha ok">Cargo no titulo bate direto com o perfil de suporte tecnico</div><div class="linha ok">Competencias em comum: Atendimento ao usuário</div><div class="linha ok">Vaga remota (sua preferencia)</div>
   <div class="acoes">
     <a class="prim" href="https://gaudium.gupy.io/job/eyJqb2JJZCI6MTMwMjE2OTUsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal" target="_blank" rel="noopener">Abrir e candidatar</a>
@@ -648,7 +648,7 @@ footer td{padding:3px 13px 3px 0}
   </div>
   
 </article>
-<article class="vaga Media" data-f="todas media remoto">
+<article class="vaga Media" data-local="REMOTO" data-cargo="suporte" data-salario="" data-nivel="media" data-nova="" data-texto="technical support engineer clipboard   remoto jobicy">
   <div class="topo">
     <div>
       <h3><a href="https://jobicy.com/jobs/161075-technical-support-engineer-8" target="_blank" rel="noopener">Technical Support Engineer</a></h3>
@@ -665,7 +665,7 @@ footer td{padding:3px 13px 3px 0}
   </div>
   
 </article>
-<article class="vaga Media" data-f="todas media remoto">
+<article class="vaga Media" data-local="REMOTO" data-cargo="suporte" data-salario="" data-nivel="media" data-nova="" data-texto="technical support engineer contract certifyos   remoto remoteok">
   <div class="topo">
     <div>
       <h3><a href="https://remoteOK.com/remote-jobs/remote-technical-support-engineer-contract-certifyos-1138829" target="_blank" rel="noopener">Technical Support Engineer Contract</a></h3>
@@ -682,7 +682,7 @@ footer td{padding:3px 13px 3px 0}
   </div>
   
 </article>
-<article class="vaga Media" data-f="todas media remoto">
+<article class="vaga Media" data-local="REMOTO" data-cargo="suporte" data-salario="" data-nivel="media" data-nova="" data-texto="technical support engineer, canada customer.io   remoto weworkremotely">
   <div class="topo">
     <div>
       <h3><a href="https://weworkremotely.com/remote-jobs/customer-io-technical-support-engineer-canada?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=remote-customer-support-jobs" target="_blank" rel="noopener">Technical Support Engineer, Canada</a></h3>
@@ -699,7 +699,7 @@ footer td{padding:3px 13px 3px 0}
   </div>
   
 </article>
-<article class="vaga Media" data-f="todas media remoto">
+<article class="vaga Media" data-local="REMOTO" data-cargo="campo" data-salario="" data-nivel="media" data-nova="" data-texto="field service engineer - diesel avk   remoto arbeitnow">
   <div class="topo">
     <div>
       <h3><a href="https://www.arbeitnow.co.uk/jobs/companies/avk/remote-field-service-engineer-diesel-415611" target="_blank" rel="noopener">Field Service Engineer - Diesel</a></h3>
@@ -716,7 +716,7 @@ footer td{padding:3px 13px 3px 0}
   </div>
   
 </article>
-<article class="vaga Media" data-f="todas media remoto">
+<article class="vaga Media" data-local="REMOTO" data-cargo="suporte" data-salario="" data-nivel="media" data-nova="" data-texto="técnico(a) de suporte carreiras softexpert   remoto gupy">
   <div class="topo">
     <div>
       <h3><a href="https://softexpert.gupy.io/job/eyJqb2JJZCI6MTMwMzEwMDksInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal" target="_blank" rel="noopener">Técnico(a) de Suporte</a></h3>
@@ -733,7 +733,7 @@ footer td{padding:3px 13px 3px 0}
   </div>
   
 </article>
-<article class="vaga Media" data-f="todas media remoto">
+<article class="vaga Media" data-local="REMOTO" data-cargo="suporte" data-salario="" data-nivel="media" data-nova="" data-texto="support technician v henry schein one   remoto weworkremotely">
   <div class="topo">
     <div>
       <h3><a href="https://weworkremotely.com/remote-jobs/henry-schein-one-support-technician-v?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=remote-customer-support-jobs" target="_blank" rel="noopener">Support Technician V</a></h3>
@@ -750,7 +750,7 @@ footer td{padding:3px 13px 3px 0}
   </div>
   
 </article>
-<article class="vaga Media" data-f="todas media remoto">
+<article class="vaga Media" data-local="REMOTO" data-cargo="campo" data-salario="" data-nivel="media" data-nova="" data-texto="técnico de atendimento jr (campos dos goytacazes - rj) spread tecnologia   remoto gupy">
   <div class="topo">
     <div>
       <h3><a href="https://spread.gupy.io/job/eyJqb2JJZCI6MTI5NDgyMjIsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal" target="_blank" rel="noopener">TÉCNICO DE ATENDIMENTO JR (CAMPOS DOS GOYTACAZES - RJ)</a></h3>
@@ -767,7 +767,7 @@ footer td{padding:3px 13px 3px 0}
   </div>
   
 </article>
-<article class="vaga Media" data-f="todas media remoto">
+<article class="vaga Media" data-local="REMOTO" data-cargo="suporte" data-salario="" data-nivel="media" data-nova="" data-texto="implementation engineer, customer support (apac) bitwarden   remoto weworkremotely">
   <div class="topo">
     <div>
       <h3><a href="https://weworkremotely.com/remote-jobs/bitwarden-implementation-engineer-customer-support-apac?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=remote-customer-support-jobs" target="_blank" rel="noopener">Implementation Engineer, Customer Support (APAC)</a></h3>
@@ -784,7 +784,7 @@ footer td{padding:3px 13px 3px 0}
   </div>
   
 </article>
-<article class="vaga Media" data-f="todas media remoto">
+<article class="vaga Media" data-local="REMOTO" data-cargo="infra" data-salario="" data-nivel="media" data-nova="" data-texto="consultor de infraestrutura de ti (exclusiva para pessoa com deficiência) libbs farmacêutica   remoto gupy">
   <div class="topo">
     <div>
       <h3><a href="https://vempralibbs.gupy.io/job/eyJqb2JJZCI6MTMwMTAyMjUsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal" target="_blank" rel="noopener">Consultor de Infraestrutura de TI (Exclusiva para pessoa com deficiência)</a></h3>
@@ -801,7 +801,7 @@ footer td{padding:3px 13px 3px 0}
   </div>
   
 </article>
-<article class="vaga Media" data-f="todas media remoto">
+<article class="vaga Media" data-local="REMOTO" data-cargo="infra" data-salario="" data-nivel="media" data-nova="" data-texto="consultor(a) de infraestrutura de ti libbs farmacêutica   remoto gupy">
   <div class="topo">
     <div>
       <h3><a href="https://vempralibbs.gupy.io/job/eyJqb2JJZCI6MTMwMDcxMjcsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal" target="_blank" rel="noopener">Consultor(a) de Infraestrutura de TI</a></h3>
@@ -818,7 +818,7 @@ footer td{padding:3px 13px 3px 0}
   </div>
   
 </article>
-<article class="vaga Media" data-f="todas media remoto">
+<article class="vaga Media" data-local="REMOTO" data-cargo="servicedesk" data-salario="" data-nivel="media" data-nova="" data-texto="tier iii service desk engineer unio digital   remoto remotive">
   <div class="topo">
     <div>
       <h3><a href="https://remotive.com/remote-jobs/information-technology/tier-iii-service-desk-engineer-2091045" target="_blank" rel="noopener">Tier III Service Desk Engineer</a></h3>
@@ -835,7 +835,7 @@ footer td{padding:3px 13px 3px 0}
   </div>
   
 </article>
-<article class="vaga Baixa" data-f="todas baixa remoto">
+<article class="vaga Baixa" data-local="REMOTO" data-cargo="outros" data-salario="" data-nivel="baixa" data-nova="" data-texto="customer service agent - fully remote disabled veteran solutions   remoto weworkremotely">
   <div class="topo">
     <div>
       <h3><a href="https://weworkremotely.com/remote-jobs/disabled-veteran-solutions-customer-service-agent-fully-remote?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=remote-customer-support-jobs" target="_blank" rel="noopener">Customer Service Agent - Fully Remote</a></h3>
@@ -852,7 +852,7 @@ footer td{padding:3px 13px 3px 0}
   </div>
   
 </article>
-<article class="vaga Baixa" data-f="todas baixa remoto">
+<article class="vaga Baixa" data-local="REMOTO" data-cargo="suporte" data-salario="" data-nivel="baixa" data-nova="" data-texto="customer support coach – integrations cloudbeds   remoto jobicy">
   <div class="topo">
     <div>
       <h3><a href="https://jobicy.com/jobs/161946-customer-support-coach-integrations" target="_blank" rel="noopener">Customer Support Coach – Integrations</a></h3>
@@ -869,7 +869,7 @@ footer td{padding:3px 13px 3px 0}
   </div>
   
 </article>
-<article class="vaga Baixa" data-f="todas baixa remoto">
+<article class="vaga Baixa" data-local="REMOTO" data-cargo="suporte" data-salario="" data-nivel="baixa" data-nova="" data-texto="cpc processor customer support i datavant   remoto weworkremotely">
   <div class="topo">
     <div>
       <h3><a href="https://weworkremotely.com/remote-jobs/datavant-cpc-processor-customer-support-i?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=remote-customer-support-jobs" target="_blank" rel="noopener">CPC Processor Customer Support I</a></h3>
@@ -886,7 +886,7 @@ footer td{padding:3px 13px 3px 0}
   </div>
   
 </article>
-<article class="vaga Baixa" data-f="todas baixa remoto">
+<article class="vaga Baixa" data-local="REMOTO" data-cargo="suporte" data-salario="" data-nivel="baixa" data-nova="" data-texto="customer support rep (csr) us night shift - work from home cypress global services, inc   remoto weworkremotely">
   <div class="topo">
     <div>
       <h3><a href="https://weworkremotely.com/remote-jobs/cypress-global-services-inc-customer-support-rep-csr-us-night-shift-work-from-home?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=remote-customer-support-jobs" target="_blank" rel="noopener">Customer Support Rep (CSR) US Night shift - Work from home</a></h3>
@@ -903,7 +903,7 @@ footer td{padding:3px 13px 3px 0}
   </div>
   
 </article>
-<article class="vaga Baixa" data-f="todas baixa remoto">
+<article class="vaga Baixa" data-local="REMOTO" data-cargo="outros" data-salario="" data-nivel="baixa" data-nova="" data-texto="security engineer, corporate security flexport   remoto weworkremotely-devops">
   <div class="topo">
     <div>
       <h3><a href="https://weworkremotely.com/remote-jobs/flexport-security-engineer-corporate-security?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=remote-devops-sysadmin-jobs" target="_blank" rel="noopener">Security Engineer, Corporate Security</a></h3>
@@ -920,7 +920,7 @@ footer td{padding:3px 13px 3px 0}
   </div>
   
 </article>
-<article class="vaga Baixa" data-f="todas baixa remoto">
+<article class="vaga Baixa" data-local="REMOTO" data-cargo="suporte" data-salario="" data-nivel="baixa" data-nova="" data-texto="technical support specialist, au nash   remoto jobicy">
   <div class="topo">
     <div>
       <h3><a href="https://jobicy.com/jobs/155304-technical-support-specialist-au" target="_blank" rel="noopener">Technical Support Specialist, AU</a></h3>
@@ -937,7 +937,7 @@ footer td{padding:3px 13px 3px 0}
   </div>
   
 </article>
-<article class="vaga Baixa" data-f="todas baixa remoto">
+<article class="vaga Baixa" data-local="REMOTO" data-cargo="suporte" data-salario="" data-nivel="baixa" data-nova="" data-texto="customer support engineer (uk) — phaselaw pear vc   remoto jobicy">
   <div class="topo">
     <div>
       <h3><a href="https://jobicy.com/jobs/161068-customer-support-engineer-uk-phaselaw" target="_blank" rel="noopener">Customer Support Engineer (UK) — Phaselaw</a></h3>
@@ -954,7 +954,7 @@ footer td{padding:3px 13px 3px 0}
   </div>
   
 </article>
-<article class="vaga Baixa" data-f="todas baixa remoto">
+<article class="vaga Baixa" data-local="REMOTO" data-cargo="suporte" data-salario="" data-nivel="baixa" data-nova="" data-texto="supplier success professional (b2b customer support) - spanish/english req, italian preferred avetta, llc   remoto jobicy">
   <div class="topo">
     <div>
       <h3><a href="https://jobicy.com/jobs/168278-supplier-success-professional-b2b-customer-support-spanish-english-req-italian-preferred" target="_blank" rel="noopener">Supplier Success Professional (B2B Customer Support) - Spanish/English req, Italian preferred</a></h3>
@@ -971,7 +971,7 @@ footer td{padding:3px 13px 3px 0}
   </div>
   
 </article>
-<article class="vaga Baixa" data-f="todas baixa remoto">
+<article class="vaga Baixa" data-local="REMOTO" data-cargo="suporte" data-salario="" data-nivel="baixa" data-nova="" data-texto="coordenador(a) de suporte técnico e atendimento ao cliente vagasconfidenciaise   remoto gupy">
   <div class="topo">
     <div>
       <h3><a href="https://vagasconfidenciaise.gupy.io/job/eyJqb2JJZCI6MTI4Nzc5OTMsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal" target="_blank" rel="noopener">Coordenador(a) de Suporte Técnico e Atendimento ao Cliente</a></h3>
@@ -988,7 +988,7 @@ footer td{padding:3px 13px 3px 0}
   </div>
   
 </article>
-<article class="vaga Baixa" data-f="todas baixa remoto">
+<article class="vaga Baixa" data-local="REMOTO" data-cargo="suporte" data-salario="" data-nivel="baixa" data-nova="" data-texto="customer support operations anima   remoto jobicy">
   <div class="topo">
     <div>
       <h3><a href="https://jobicy.com/jobs/162107-customer-support-operations" target="_blank" rel="noopener">Customer Support Operations</a></h3>
@@ -1005,7 +1005,7 @@ footer td{padding:3px 13px 3px 0}
   </div>
   
 </article>
-<article class="vaga Baixa" data-f="todas baixa remoto">
+<article class="vaga Baixa" data-local="REMOTO" data-cargo="suporte" data-salario="" data-nivel="baixa" data-nova="" data-texto="techical support engineer binance   remoto jobicy">
   <div class="topo">
     <div>
       <h3><a href="https://jobicy.com/jobs/169038-techical-support-engineer" target="_blank" rel="noopener">Techical Support Engineer</a></h3>
@@ -1022,7 +1022,7 @@ footer td{padding:3px 13px 3px 0}
   </div>
   
 </article><h2 class="sec">Portugal (5)</h2>
-<article class="vaga Media" data-f="todas media pt">
+<article class="vaga Media" data-local="PT" data-cargo="tecnico" data-salario="" data-nivel="media" data-nova="" data-texto="técnico de informática     net-empregos">
   <div class="topo">
     <div>
       <h3><a href="https://www.net-empregos.com/16369597/tecnico-de-informatica/" target="_blank" rel="noopener">Técnico de Informática</a></h3>
@@ -1039,7 +1039,7 @@ footer td{padding:3px 13px 3px 0}
   </div>
   
 </article>
-<article class="vaga Media" data-f="todas media pt">
+<article class="vaga Media" data-local="PT" data-cargo="tecnico" data-salario="" data-nivel="media" data-nova="" data-texto="técnico de ti (m/f) - penafiel     net-empregos">
   <div class="topo">
     <div>
       <h3><a href="https://www.net-empregos.com/16369400/tecnico-de-ti-m-f-penafiel/" target="_blank" rel="noopener">Técnico de TI (m/f) - Penafiel</a></h3>
@@ -1056,7 +1056,7 @@ footer td{padding:3px 13px 3px 0}
   </div>
   
 </article>
-<article class="vaga Media" data-f="todas media pt">
+<article class="vaga Media" data-local="PT" data-cargo="campo" data-salario="" data-nivel="media" data-nova="" data-texto="field service representative ref: 125758     net-empregos">
   <div class="topo">
     <div>
       <h3><a href="https://www.net-empregos.com/16368935/field-service-representative-ref-125758/" target="_blank" rel="noopener">Field Service Representative Ref: 125758</a></h3>
@@ -1073,7 +1073,7 @@ footer td{padding:3px 13px 3px 0}
   </div>
   
 </article>
-<article class="vaga Media" data-f="todas media pt">
+<article class="vaga Media" data-local="PT" data-cargo="suporte" data-salario="" data-nivel="media" data-nova="" data-texto="french-speaking technical support &amp;amp; sales advisor | remote, portugal    remoto net-empregos">
   <div class="topo">
     <div>
       <h3><a href="https://www.net-empregos.com/16368696/french-speaking-technical-support-sales-advisor-remote-portugal/" target="_blank" rel="noopener">French-Speaking Technical Support &amp;amp; Sales Advisor | Remote, Portugal</a></h3>
@@ -1090,7 +1090,7 @@ footer td{padding:3px 13px 3px 0}
   </div>
   
 </article>
-<article class="vaga Media" data-f="todas media pt">
+<article class="vaga Media" data-local="PT" data-cargo="suporte" data-salario="" data-nivel="media" data-nova="" data-texto="italian-speaking technical support &amp;amp; sales advisor | remote, portugal    remoto net-empregos">
   <div class="topo">
     <div>
       <h3><a href="https://www.net-empregos.com/16368707/italian-speaking-technical-support-sales-advisor-remote-portugal/" target="_blank" rel="noopener">Italian-Speaking Technical Support &amp;amp; Sales Advisor | Remote, Portugal</a></h3>
@@ -1107,7 +1107,7 @@ footer td{padding:3px 13px 3px 0}
   </div>
   
 </article><h2 class="sec">Outras (3)</h2>
-<article class="vaga Media" data-f="todas media global">
+<article class="vaga Media" data-local="GLOBAL" data-cargo="suporte" data-salario="" data-nivel="media" data-nova="" data-texto="technical support agent 1st level (m/w/d) mirantus health    arbeitnow">
   <div class="topo">
     <div>
       <h3><a href="https://www.arbeitnow.com/jobs/companies/mirantus-health/technical-support-agent-1st-level-berlin-184648" target="_blank" rel="noopener">Technical Support Agent 1st Level (m/w/d)</a></h3>
@@ -1124,7 +1124,7 @@ footer td{padding:3px 13px 3px 0}
   </div>
   
 </article>
-<article class="vaga Baixa" data-f="todas baixa global">
+<article class="vaga Baixa" data-local="GLOBAL" data-cargo="servicedesk" data-salario="" data-nivel="baixa" data-nova="" data-texto="it- service desk nexus deutschland    arbeitnow">
   <div class="topo">
     <div>
       <h3><a href="https://www.arbeitnow.com/jobs/companies/nexus-deutschland/it-service-desk-berlin-398128" target="_blank" rel="noopener">IT- Service Desk</a></h3>
@@ -1141,7 +1141,7 @@ footer td{padding:3px 13px 3px 0}
   </div>
   
 </article>
-<article class="vaga Baixa" data-f="todas baixa global">
+<article class="vaga Baixa" data-local="GLOBAL" data-cargo="suporte" data-salario="" data-nivel="baixa" data-nova="" data-texto="technical support engineer cribl    arbeitnow">
   <div class="topo">
     <div>
       <h3><a href="https://www.arbeitnow.com/jobs/companies/cribl/technical-support-engineer-berlin-179688" target="_blank" rel="noopener">Technical Support Engineer</a></h3>
@@ -1160,7 +1160,7 @@ footer td{padding:3px 13px 3px 0}
 </article>
 <footer>
   <b>Fontes consultadas nesta rodada</b>
-  <table><tr><td>gupy</td><td class="">ok</td><td>528 vagas</td></tr><tr><td>landing.jobs</td><td class="">ok</td><td>50 vagas</td></tr><tr><td>net-empregos</td><td class="">ok</td><td>2000 vagas</td></tr><tr><td>remotive</td><td class="">ok</td><td>11 vagas</td></tr><tr><td>remoteok</td><td class="">ok</td><td>100 vagas</td></tr><tr><td>jobicy</td><td class="">ok</td><td>146 vagas</td></tr><tr><td>himalayas</td><td class="">ok</td><td>20 vagas</td></tr><tr><td>arbeitnow</td><td class="">ok</td><td>900 vagas</td></tr><tr><td>feeds-remotos</td><td class="">ok</td><td>398 vagas</td></tr></table>
+  <table><tr><td>gupy</td><td class="">ok</td><td>528 vagas</td></tr><tr><td>landing.jobs</td><td class="">ok</td><td>50 vagas</td></tr><tr><td>net-empregos</td><td class="">ok</td><td>2000 vagas</td></tr><tr><td>remotive</td><td class="">ok</td><td>11 vagas</td></tr><tr><td>remoteok</td><td class="">ok</td><td>100 vagas</td></tr><tr><td>jobicy</td><td class="">ok</td><td>146 vagas</td></tr><tr><td>himalayas</td><td class="">ok</td><td>20 vagas</td></tr><tr><td>arbeitnow</td><td class="">ok</td><td>900 vagas</td></tr><tr><td>feeds-remotos</td><td class="">ok</td><td>396 vagas</td></tr></table>
   <p style="margin-top:12px">Relatorio gerado automaticamente. As cartas sao rascunhos
   personalizados: revise antes de enviar. O envio da candidatura e sempre feito por voce
   &mdash; o motivo esta no README, secao &ldquo;Por que o sistema nao se candidata sozinho&rdquo;.</p>
@@ -1168,18 +1168,67 @@ footer td{padding:3px 13px 3px 0}
 </div><div id="toast"></div><script>
 const cartas = {};
 const faltaDados = false;
-function filtrar(f, botao){
-  document.querySelectorAll('.filtros button').forEach(b=>b.classList.remove('on'));
-  botao.classList.add('on');
+let rapido = 'todas';
+
+function val(id){ const e=document.getElementById(id); return e ? e.value : ''; }
+
+function aplicar(){
+  const txt   = val('f-texto').toLowerCase().trim();
+  const local = val('f-local');
+  const cargo = val('f-cargo');
+  const sal   = val('f-salario');
+  let visiveis = 0;
+
   document.querySelectorAll('.vaga').forEach(el=>{
-    el.style.display = (f==='todas' || (el.dataset.f||'').split(' ').includes(f)) ? '' : 'none';
+    const d = el.dataset;
+    let ok = true;
+    if(txt   && !(d.texto||'').includes(txt)) ok = false;
+    if(ok && local && !(d.local||'').split(' ').includes(local)) ok = false;
+    if(ok && cargo && d.cargo !== cargo) ok = false;
+    if(ok && sal){
+      const v = parseFloat(d.salario || '');
+      if(sal === 'tem'){ if(!(v > 0)) ok = false; }
+      else if(!(v >= parseFloat(sal))) ok = false;
+    }
+    if(ok && rapido === 'novas' && d.nova !== '1') ok = false;
+    if(ok && rapido === 'alta'  && d.nivel !== 'alta') ok = false;
+    el.style.display = ok ? '' : 'none';
+    if(ok) visiveis++;
   });
+
   document.querySelectorAll('h2.sec').forEach(h=>{
-    let n=h.nextElementSibling, vis=false;
-    while(n && n.classList.contains('vaga')){ if(n.style.display!=='none') vis=true; n=n.nextElementSibling; }
+    let n = h.nextElementSibling, vis = false;
+    while(n && n.classList.contains('vaga')){
+      if(n.style.display !== 'none') vis = true;
+      n = n.nextElementSibling;
+    }
     h.style.display = vis ? '' : 'none';
   });
+
+  const c = document.getElementById('contagem');
+  if(c){
+    const total = document.querySelectorAll('.vaga').length;
+    c.innerHTML = visiveis === total
+      ? 'Mostrando <b>' + total + '</b> vagas'
+      : 'Mostrando <b>' + visiveis + '</b> de ' + total + ' vagas';
+  }
 }
+
+function filtrar(f, botao){
+  rapido = f;
+  document.querySelectorAll('.filtros button.rap').forEach(b=>b.classList.remove('on'));
+  if(botao) botao.classList.add('on');
+  aplicar();
+}
+
+function limpar(){
+  ['f-texto','f-local','f-cargo','f-salario'].forEach(id=>{
+    const e = document.getElementById(id); if(e) e.value = '';
+  });
+  const primeiro = document.querySelector('.filtros button.rap');
+  filtrar('todas', primeiro);
+}
+
 function copiar(id){
   const t = cartas[id];
   if(!t) return;
@@ -1188,9 +1237,12 @@ function copiar(id){
       : 'Carta copiada - cole no formulario ou no e-mail'),
     ()=>aviso('Nao consegui copiar. Abra "Ver kit" e copie a mao.'));
 }
+
 function aviso(msg){
   const t=document.getElementById('toast');
   t.textContent=msg; t.classList.add('on');
   clearTimeout(window.__tt); window.__tt=setTimeout(()=>t.classList.remove('on'),2600);
 }
+
+document.addEventListener('DOMContentLoaded', aplicar);
 </script></body></html>
